@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>خطتك ومتابعتك — Nader Mohamed</title>
+<style>
+:root{--bg: #f7f5f1; --surf: #fff; --surf2: #f4f1ec; --surf3: #f8f2ea; --bd: rgba(0,0,0,.10); --bd2: rgba(0,0,0,.08); --bd3: #d8c2a4; --txt: #1f1b16; --txt2: #5f574d; --txt3: #6f675d; --txt4: #6f675d; --accent-line: #d8c2a4; --accent: #8a6238; --on-accent: #fff; --accent-text: #6b4a26; --accent-soft: #f3ebe0; --day-bg: #6b4a26; --on-day: #fff; --sc-m-bg: #ece7df; --sc-m-fg: #554d43; --sc-m-bd: #d6cfc4; --sc-l-fg: #6f675d; --sc-l-bd: #c9c1b4; --bar-h: #8a6238; --bar-m: #a8a095; --bar-l: #cfc8bc; --d-g: #6b4a26; --d-o: #5f574d; --d-r: #9a3f26; --shad: 0 2px 12px rgba(0,0,0,.07);}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){--bg: #2b2d31; --surf: #313338; --surf2: #383a40; --surf3: #2f3136; --bd: rgba(255,255,255,.09); --bd2: rgba(255,255,255,.07); --bd3: #7b5c3c; --txt: #d9d4cc; --txt2: #b8b4ac; --txt3: #a8a49c; --txt4: #aaa69e; --accent-line: #7b5c3c; --accent: #a87b4f; --on-accent: #14120f; --accent-text: #d6ae80; --accent-soft: rgba(168,123,79,.16); --day-bg: #7b5c3c; --on-day: #f7f1e8; --sc-m-bg: #3f4147; --sc-m-fg: #cfcac1; --sc-m-bd: #55575e; --sc-l-fg: #a3a097; --sc-l-bd: #5d5f66; --bar-h: #a87b4f; --bar-m: #8a8780; --bar-l: #5d5f66; --d-g: #d6ae80; --d-o: #b8b4ac; --d-r: #e59a82; --shad: 0 2px 12px rgba(0,0,0,.35);}
+}
+[data-theme="dark"]{--bg: #2b2d31; --surf: #313338; --surf2: #383a40; --surf3: #2f3136; --bd: rgba(255,255,255,.09); --bd2: rgba(255,255,255,.07); --bd3: #7b5c3c; --txt: #d9d4cc; --txt2: #b8b4ac; --txt3: #a8a49c; --txt4: #aaa69e; --accent-line: #7b5c3c; --accent: #a87b4f; --on-accent: #14120f; --accent-text: #d6ae80; --accent-soft: rgba(168,123,79,.16); --day-bg: #7b5c3c; --on-day: #f7f1e8; --sc-m-bg: #3f4147; --sc-m-fg: #cfcac1; --sc-m-bd: #55575e; --sc-l-fg: #a3a097; --sc-l-bd: #5d5f66; --bar-h: #a87b4f; --bar-m: #8a8780; --bar-l: #5d5f66; --d-g: #d6ae80; --d-o: #b8b4ac; --d-r: #e59a82; --shad: 0 2px 12px rgba(0,0,0,.35);}
+:root{color-scheme: light;}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){color-scheme: dark;}
+}
+[data-theme="dark"]{color-scheme: dark;}
+*{box-sizing: border-box; margin: 0px; padding: 0px;}
+body{font-family: "Segoe UI", Tahoma, Arial, sans-serif; direction: rtl; background: var(--bg); min-height: 100vh; padding: 18px 14px 50px; color: var(--txt); font-size: 14px; transition: background 0.2s, color 0.2s;}
+#pane-plan .wrap{max-width: 620px; margin: 0px auto;}
+.hdr{padding: 18px 0px 14px; border-bottom: 3px solid var(--accent); margin-bottom: 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;}
+.hdr-left{flex: 1 1 0%; min-width: 0px;}
+.hdr-title{font-size: 20px; font-weight: 700; color: var(--accent-text); display: flex; align-items: center; gap: 10px;}
+.hdr-bar{width: 4px; height: 24px; background: var(--accent); border-radius: 2px; flex-shrink: 0;}
+.hdr-sub{font-size: 12px; color: var(--txt2); margin-top: 4px; padding-right: 14px;}
+.dark-btn{display: flex; align-items: center; gap: 5px; padding: 6px 11px; border: 1px solid var(--bd); border-radius: 8px; background: var(--surf2); color: var(--txt2); font-size: 11px; cursor: pointer; font-family: inherit; transition: 0.2s; flex-shrink: 0; margin-top: 4px; user-select: none;}
+.dark-btn:hover{color: var(--txt); border-color: var(--accent);}
+.dark-btn .ico{font-size: 13px; transition: transform 0.4s; display: inline-block;}
+[data-theme="dark"] .dark-btn .ico{transform: rotate(180deg);}
+#pane-plan .day-bar{background: var(--day-bg); color: var(--on-day); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 0px;}
+#pane-plan .db-item{flex: 0 0 50%; text-align: center; border-left-width: medium; border-left-style: none; border-left-color: currentcolor; padding: 8px 0px; border-bottom: 1px solid rgba(255, 255, 255, 0.15);}
+#pane-plan .db-item:nth-child(2n+1){border-right: 1px solid rgba(255, 255, 255, 0.15);}
+#pane-plan .db-item:nth-child(3),#pane-plan .db-item:nth-child(4){border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor;}
+#pane-plan .db-item:last-child{border-left-width: medium; border-left-style: none; border-left-color: currentcolor;}
+#pane-plan .db-v{font-size: 19px; font-weight: 700; line-height: 1;}
+#pane-plan .db-l{font-size: 10px; opacity: 0.7; margin-top: 3px;}
+#pane-plan .meal-card{background: var(--surf); border: 1px solid var(--bd); border-radius: 12px; margin-bottom: 12px; overflow: hidden; box-shadow: var(--shad);}
+#pane-plan .meal-hdr{display: flex; align-items: center; gap: 8px; padding: 11px 14px; border-bottom: 1px solid var(--bd2); background: var(--surf2);}
+#pane-plan .meal-color{width: 4px; height: 20px; border-radius: 2px; flex-shrink: 0;}
+#pane-plan .meal-name{font-size: 14px; font-weight: 700; color: var(--txt); flex: 1 1 0%;}
+#pane-plan .meal-mac{display: flex; gap: 6px; font-size: 11px; color: var(--accent-text);}
+#pane-plan .meal-mac b{font-weight: 700;}
+#pane-plan .item-row{display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--bd2); transition: background 0.1s;}
+#pane-plan .item-row:last-child{border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor;}
+#pane-plan .item-row:hover{background: var(--surf2);}
+#pane-plan .grp-tag{font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px; flex-shrink: 0; white-space: nowrap;}
+#pane-plan .item-name{flex: 1 1 0%; font-size: 13px; font-weight: 500; color: var(--txt); min-width: 0px;}
+#pane-plan .item-qty{font-size: 12px; color: var(--txt3); flex-shrink: 0; white-space: nowrap;}
+#pane-plan .item-mac{display: flex; gap: 4px; flex-shrink: 0;}
+#pane-plan .im{font-size: 10px; padding: 2px 6px; border-radius: 5px; background: var(--surf2); color: var(--txt2); white-space: nowrap;}
+#pane-plan .im b{color: var(--txt);}
+#pane-plan .swap-btn{padding: 4px 10px; border: 1px solid var(--bd3); background: var(--accent-soft); color: var(--accent-text); border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.15s; flex-shrink: 0;}
+#pane-plan .swap-btn:hover,#pane-plan .swap-btn.open{background: var(--accent); color: var(--on-accent); border-color: var(--accent);}
+#pane-plan .swap-panel{display: none; padding: 12px 14px; background: var(--surf3); border-top: 1px solid var(--bd3);}
+#pane-plan .swap-panel.on{display: block;}
+#pane-plan .sp-title{font-size: 11px; font-weight: 600; color: var(--accent-text); margin-bottom: 8px;}
+#pane-plan .alt-row{display: flex; align-items: center; gap: 8px; padding: 9px 10px; background: var(--surf); border: 1px solid var(--bd); border-radius: 8px; margin-bottom: 6px; cursor: pointer; transition: border-color 0.15s;}
+#pane-plan .alt-row:last-child{margin-bottom: 0px;}
+#pane-plan .alt-row:hover{border-color: var(--accent);}
+#pane-plan .alt-info{flex: 1 1 0%; min-width: 0px;}
+#pane-plan .alt-name{font-size: 12px; font-weight: 600; color: var(--txt);}
+#pane-plan .alt-meta{font-size: 10px; color: var(--txt3); margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap;}
+#pane-plan .sc-badge{font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; flex-shrink: 0;}
+#pane-plan .sc-h{background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-line);}
+#pane-plan .sc-m{background: var(--sc-m-bg); color: var(--sc-m-fg); border: 1px solid var(--sc-m-bd);}
+#pane-plan .sc-l{background: transparent; color: var(--sc-l-fg); border: 1px dashed var(--sc-l-bd);}
+#pane-plan .choose-btn{padding: 4px 12px; background: var(--accent); color: var(--on-accent); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit; flex-shrink: 0;}
+#pane-plan .choose-btn:hover{opacity: 0.85;}
+#pane-plan .swapped-tag{font-size: 10px; background: var(--accent-soft); color: var(--accent-text); padding: 2px 7px; border-radius: 10px; margin-right: 4px;}
+#pane-plan .no-alts{font-size: 12px; color: var(--txt4); padding: 6px 0px;}
+#pane-plan .alt-top{display: flex; align-items: flex-start; gap: 8px;}
+#pane-plan .alt-rank{width: 20px; height: 20px; border-radius: 50%; background: var(--surf2); color: var(--txt4); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; margin-top: 1px;}
+#pane-plan .alt-rank.first{background: var(--accent-soft); color: var(--accent-text);}
+#pane-plan .alt-detail{flex: 1 1 0%; min-width: 0px;}
+#pane-plan .alt-qty-row{display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;}
+#pane-plan .alt-eqq{font-size: 12px; font-weight: 700; color: var(--accent-text); background: var(--accent-soft); padding: 2px 9px; border-radius: 20px; border: 1px solid var(--bd3);}
+#pane-plan .alt-diff-row{display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 5px;}
+#pane-plan .alt-diff{font-size: 10px; padding: 2px 6px; border-radius: 5px; background: var(--surf2); color: var(--txt2);}
+#pane-plan .alt-diff .g{color: var(--d-g); font-weight: 600;}
+#pane-plan .alt-diff .o{color: var(--d-o); font-weight: 600;}
+#pane-plan .alt-diff .r{color: var(--d-r); font-weight: 600;}
+#pane-plan .alt-bar-wrap{height: 3px; background: var(--surf2); border-radius: 2px; overflow: hidden; margin-bottom: 6px;}
+#pane-plan .alt-bar-fill{height: 100%; border-radius: 2px;}
+#pane-plan .cmp-btn{font-size: 10px; color: var(--accent-text); cursor: pointer; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; font-family: inherit; padding: 0px; text-decoration: underline dotted; text-underline-offset: 2px;}
+#pane-plan .cmp-panel{display: none; background: var(--surf2); border-radius: 6px; padding: 8px 10px; margin-top: 4px;}
+#pane-plan .cmp-panel.on{display: block;}
+#pane-plan .cmp-row2{margin-bottom: 6px;}
+#pane-plan .cmp-row2:last-child{margin-bottom: 0px;}
+#pane-plan .cmp-lbl2{display: flex; justify-content: space-between; font-size: 10px; color: var(--txt4); margin-bottom: 3px;}
+#pane-plan .cmp-lbl2 b{color: var(--txt2);}
+#pane-plan .cmp-bar-r{display: flex; align-items: center; gap: 4px; margin-bottom: 2px;}
+#pane-plan .cmp-nm{font-size: 10px; width: 30px; flex-shrink: 0; text-align: left; color: var(--txt2); padding-right: 4px;}
+#pane-plan .cmp-trk{flex: 1 1 0%; height: 5px; background: var(--bd); border-radius: 3px; overflow: hidden;}
+#pane-plan .cmp-fill{height: 100%; border-radius: 3px;}
+#pane-plan .cmp-v{font-size: 10px; color: var(--txt3); width: 30px; text-align: right; flex-shrink: 0;}
+#pane-plan .kdrift{font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; white-space: nowrap; direction: ltr; unicode-bidi: isolate;}
+#pane-plan .kd-ok{background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-line);}
+#pane-plan .kd-warn{background: var(--sc-m-bg); color: var(--d-o); border: 1px solid var(--sc-m-bd);}
+#pane-plan .kd-high{background: transparent; color: var(--d-r); border: 1px dashed var(--d-r);}
+#pane-plan .sp-head{display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px;}
+#pane-plan .sp-head .sp-title{margin-bottom: 0px; flex: 1 1 0%;}
+#pane-plan .sp-close{padding: 3px 10px; border: 1px solid var(--bd); background: transparent; color: var(--txt2); border-radius: 5px; font-size: 11px; cursor: pointer; font-family: inherit; flex-shrink: 0;}
+#pane-plan .sp-close:hover{border-color: var(--accent); color: var(--txt);}
+#pane-plan .sp-search{width: 100%; padding: 9px 12px; border: 1px solid var(--bd3); border-radius: 8px; background: var(--surf); color: var(--txt); font-size: 13px; font-family: inherit; margin-bottom: 8px; direction: rtl; outline: none; appearance: none;}
+#pane-plan .sp-search:focus{border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft);}
+#pane-plan .sp-search::placeholder{color: var(--txt4);}
+#pane-plan .sp-scope{display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;}
+#pane-plan .sp-chip{padding: 4px 12px; border: 1px solid var(--bd3); background: transparent; color: var(--accent-text); border-radius: 20px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit;}
+#pane-plan .sp-chip.on{background: var(--accent); color: var(--on-accent); border-color: var(--accent);}
+#pane-plan .sp-count{font-size: 10px; color: var(--txt4); margin-bottom: 6px;}
+#pane-plan .sp-more{display: block; width: 100%; margin-top: 8px; padding: 8px; border: 1px dashed var(--bd3); background: transparent; color: var(--accent-text); border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;}
+#pane-plan .sp-more:hover{border-color: var(--accent);}
+#pane-plan .no-alts button{margin-top: 6px; display: block;}
+#pane-plan .grp-mini{font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 8px; margin-right: 6px; white-space: nowrap; vertical-align: middle;}
+#pane-plan .alt-actions{display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0;}
+#pane-plan .footer{text-align: center; font-size: 11px; color: var(--txt4); margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--bd2);}
+@media (max-width: 480px){
+#pane-plan .item-mac,#pane-plan .meal-mac{display: none;}
+#pane-plan .db-item{min-width: 45%;}
+}
+@media print{
+html,html[data-theme]{--bg: #fff !important; --surf: #fff !important; --surf2: #f2f2f2 !important; --surf3: #fff !important; --bd: #9a9a9a !important; --bd2: #c4c4c4 !important; --bd3: #9a9a9a !important; --txt: #000 !important; --txt2: #222 !important; --txt3: #333 !important; --txt4: #333 !important; --accent: #000 !important; --accent-text: #000 !important; --accent-soft: #f2f2f2 !important; --accent-line: #9a9a9a !important; --shad: none !important; color-scheme: light !important;}
+*{transition: none !important;}
+body{padding: 0px; min-height: 0px; background: rgb(255, 255, 255) !important; color: rgb(0, 0, 0) !important;}
+#pane-plan .wrap{max-width: none;}
+.dark-btn,#pane-plan .swap-btn,#pane-plan .swap-panel,#pane-plan .choose-btn,#pane-plan .cmp-btn,.hdr-sub,#pane-plan .sp-search,#pane-plan .sp-close{display: none !important;}
+.hdr{border-bottom: 2px solid rgb(0, 0, 0);}
+.hdr-title,.hdr-bar{color: rgb(0, 0, 0) !important;}
+.hdr-bar{background: rgb(0, 0, 0) !important;}
+#pane-plan .day-bar{border: 1.5px solid rgb(0, 0, 0); print-color-adjust: exact; background: rgb(255, 255, 255) !important; color: rgb(0, 0, 0) !important;}
+#pane-plan .db-item,#pane-plan .db-item:nth-child(2n+1){border-color: rgb(153, 153, 153) !important;}
+#pane-plan .db-l{opacity: 1; color: rgb(34, 34, 34);}
+#pane-plan .meal-card{break-inside: avoid; box-shadow: none; border: 1px solid rgb(119, 119, 119);}
+#pane-plan .meal-hdr{background: rgb(242, 242, 242) !important;}
+#pane-plan .meal-mac,#pane-plan .im{color: rgb(0, 0, 0) !important;}
+#pane-plan .item-name,#pane-plan .meal-name{color: rgb(0, 0, 0) !important;}
+#pane-plan .item-qty{color: rgb(34, 34, 34) !important;}
+#pane-plan .meal-color,#pane-plan .grp-tag{print-color-adjust: exact;}
+#pane-plan .footer{border-top: 1px solid rgb(153, 153, 153); color: rgb(34, 34, 34) !important;}
+}
+
+*{margin: 0px; padding: 0px; box-sizing: border-box;}
+#pane-track ::selection{background: rgba(168, 123, 79, 0.45);}
+#pane-track .wrap{max-width: 680px; margin: 0px auto;}
+#pane-track h1{font-size: 18px; color: var(--accent-bronze-text); margin-bottom: 4px;}
+#pane-track .sub{font-size: 12px; color: var(--text-muted); margin-bottom: 18px;}
+#pane-track .section{background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px;}
+#pane-track .section-title{font-weight: 700; color: var(--accent-bronze-text); margin-bottom: 10px; font-size: 14px;}
+#pane-track .photos-grid{display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;}
+@media (min-width: 480px){
+#pane-track .photos-grid{grid-template-columns: repeat(4, 1fr);}
+}
+#pane-track .photo-box{aspect-ratio: 3 / 4; background: var(--bg-surface-2); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-faint); text-align: center; cursor: pointer; position: relative; border: 1px dashed var(--border-strong);}
+#pane-track .photo-placeholder{padding: 6px; line-height: 1.6;}
+#pane-track .photo-remove{position: absolute; top: 4px; left: 4px; background: rgba(0, 0, 0, 0.55); color: var(--text-primary); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center;}
+#pane-track .photo-box img{width: 100%; height: 100%; object-fit: cover;}
+#pane-track .start-weight{margin-top: 10px; font-size: 13px;}
+#pane-track .start-weight b{color: var(--accent-bronze-text);}
+#pane-track .week-photos-section{padding: 14px 16px; border-bottom: 1px solid var(--border-strong);}
+#pane-track .week-photos-title{font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px;}
+#pane-track .week-block{background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 16px; overflow: hidden;}
+#pane-track .week-hd{background: var(--accent-bronze); color: var(--on-accent); padding: 10px 14px; font-weight: 700; font-size: 14px;}
+#pane-track .week-hd.readonly{background: var(--bg-raised); color: var(--text-muted);}
+#pane-track table{width: 100%; border-collapse: collapse; font-size: 12px;}
+#pane-track th{background: var(--bg-raised); color: var(--text-primary); padding: 7px 5px; text-align: center;}
+#pane-track td{padding: 6px 4px; border-bottom: 1px solid var(--border-strong); text-align: center;}
+#pane-track td:first-child{font-weight: 700; color: var(--accent-bronze-text); background: var(--accent-bronze-soft); width: 65px;}
+#pane-track th .tgt{display: block; font-size: 10px; font-weight: 400; color: var(--text-muted); margin-top: 3px; line-height: 1.5;}
+#pane-track .eval-extra{padding: 6px 10px; width: 52%; text-align: right; vertical-align: middle;}
+#pane-track .macro-strip{display: flex; gap: 6px; flex-wrap: wrap;}
+#pane-track .macro-chip{display: flex; flex-direction: column; align-items: center; flex: 1 1 44px; min-width: 44px; background: var(--bg-surface-2); border: 1px solid var(--border-strong); border-radius: 6px; padding: 4px 2px;}
+#pane-track .macro-lbl{font-size: 11px; font-weight: 700; color: var(--accent-bronze-text);}
+#pane-track .macro-val{font-size: 13px; font-weight: 700; color: var(--text-primary); margin-top: 2px;}
+#pane-track .eval-extra-lbl{display: block; font-size: 10px; color: var(--text-faint); margin-bottom: 3px;}
+#pane-track .eval-note{display: block; font-size: 10.5px; color: var(--text-muted); line-height: 1.7;}
+#pane-track tr.avg-row td{background: var(--accent-bronze-soft); font-weight: 700; color: var(--accent-bronze-text);}
+#pane-track input[type="number"]{width: 100%; max-width: 60px; padding: 5px 3px; border: 1px solid var(--border-strong); border-radius: 6px; text-align: center; font-size: 12px; background: var(--bg-surface-2); color: var(--text-primary);}
+#pane-track input[type="text"]{width: 100%; min-width: 70px; padding: 5px 6px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 12px; background: var(--bg-surface-2); color: var(--text-primary);}
+#pane-track select{width: 100%; padding: 6px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 12px; background: var(--bg-surface-2); color: var(--text-primary);}
+#pane-track option{background: var(--bg-surface); color: var(--text-primary);}
+#pane-track input::placeholder{color: var(--text-faint);}
+#pane-track input:focus,#pane-track select:focus{outline: none; border-color: var(--accent-bronze); box-shadow: 0 0 0 2px var(--accent-bronze-soft);}
+#pane-track .eval-label{background: var(--accent-bronze-soft); color: var(--accent-bronze-text); font-weight: 600; padding: 9px 12px; text-align: right; width: 26%;}
+#pane-track .eval-sub{font-size: 9px; color: var(--text-muted); display: block; font-weight: 400;}
+#pane-track input:disabled,#pane-track select:disabled{background: var(--bg-main); color: var(--text-faint); border-color: var(--border);}
+#pane-track .locked-note{font-size: 10px; color: var(--text-faint); text-align: center; padding: 6px;}
+#pane-track .notes-card{padding: 12px 14px 14px; border-top: 1px solid var(--border-strong);}
+#pane-track .notes-title{display: block; font-size: 12.5px; font-weight: 700; color: var(--accent-bronze-text); margin-bottom: 8px;}
+#pane-track .notes-card textarea{display: block; width: 100%; min-height: 104px; max-height: 60vh; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-surface-2); color: var(--text-primary); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 16px; line-height: 1.8; resize: vertical; field-sizing: content;}
+#pane-track .notes-card textarea::placeholder{color: var(--text-faint); font-size: 14px; line-height: 1.8;}
+#pane-track .notes-card textarea:focus{outline: none; border-color: var(--accent-bronze); box-shadow: 0 0 0 2px var(--accent-bronze-soft);}
+#pane-track .notes-card textarea:disabled{background: var(--bg-main); color: var(--text-faint); border-color: var(--border); resize: none;}
+#pane-track .m-card{padding: 14px 16px; border-bottom: 1px solid var(--border-strong,rgba(217,212,204,.2));}
+#pane-track .m-card-hd{display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;}
+#pane-track .m-card-title{font-size: 12px; font-weight: 600; color: var(--text-muted,#B8B4AC);}
+#pane-track .m-grid{display: grid; grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: 8px;}
+@media (max-width: 560px){
+#pane-track .m-grid{grid-template-columns: repeat(3, minmax(0px, 1fr));}
+}
+@media (max-width: 380px){
+#pane-track .m-grid{grid-template-columns: repeat(2, minmax(0px, 1fr));}
+}
+#pane-track .m-item{display: flex; flex-direction: column; align-items: center; gap: 6px; background: var(--bg-surface-2,#383A40); border: 1px solid var(--border-strong,rgba(217,212,204,.2)); border-radius: 8px; padding: 8px 6px; color: var(--text-muted,#B8B4AC);}
+#pane-track .m-icon{display: block; flex: 0 0 auto;}
+#pane-track .m-label{font-size: 12px; font-weight: 700; color: var(--accent-bronze-text,#D6AE80);}
+#pane-track .m-field{display: flex; align-items: center; gap: 4px; direction: ltr;}
+#pane-track .m-field input[type="number"]{width: 62px; max-width: 62px; padding: 5px 3px; text-align: center; font-size: 13px; border: 1px solid var(--border-strong,rgba(217,212,204,.2)); border-radius: 6px; background: var(--bg-main,#2B2D31); color: var(--text-primary,#D9D4CC);}
+#pane-track .m-field input[type="number"]:focus{outline: none; border-color: var(--accent-bronze,#A87B4F); box-shadow: 0 0 0 2px var(--accent-bronze-soft,rgba(168,123,79,.16));}
+#pane-track .m-field input[type="number"]:disabled{opacity: 0.6;}
+#pane-track .m-unit{font-size: 11px; color: var(--text-faint,#A8A49C);}
+#pane-track .m-note{font-size: 11px; color: var(--text-faint); line-height: 1.7; margin-bottom: 10px;}
+#pane-track .save-row{display: flex; justify-content: center; margin: 20px 0px;}
+#pane-track .save-btn{background: var(--accent-bronze); color: var(--on-accent); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;}
+#pane-track .save-btn:hover{background: var(--accent-bronze-hover);}
+#pane-track .toast{position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--accent-bronze); color: var(--on-accent); padding: 10px 18px; border-radius: 8px; font-size: 13px; display: none; z-index: 999;}
+
+
+/* tracking page variables are bridged to the shared palette (light / dark / follows the device) */
+:root{--raised:#ece7df;--accent-hover:#7a5530;--bd-strong:rgba(0,0,0,.2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--raised:#3f4147;--accent-hover:#b98b5e;--bd-strong:rgba(217,212,204,.2)}}
+[data-theme=dark]{--raised:#3f4147;--accent-hover:#b98b5e;--bd-strong:rgba(217,212,204,.2)}
+:root{--bg-main:var(--bg);--bg-surface:var(--surf);--bg-surface-2:var(--surf2);--bg-raised:var(--raised);--text-primary:var(--txt);--text-muted:var(--txt2);--text-faint:var(--txt3);--accent-bronze:var(--accent);--accent-bronze-hover:var(--accent-hover);--accent-bronze-text:var(--accent-text);--accent-bronze-soft:var(--accent-soft);--accent-bronze-border:var(--accent-line);--border:var(--bd);--border-strong:var(--bd-strong)}
+.u-wrap{max-width:700px;margin:0 auto}
+.u-hint{font-size:12px;color:var(--txt2);margin:0 0 12px;line-height:1.7}
+.u-tabs{position:sticky;top:0;z-index:50;display:flex;gap:4px;padding:6px 0 0;background:var(--bg);border-bottom:1px solid var(--accent-line)}
+.u-tab{flex:1;font:inherit;font-size:13.5px;font-weight:700;padding:10px 6px;margin-bottom:-1px;color:var(--txt3);background:transparent;border:1px solid transparent;border-bottom:none;border-radius:10px 10px 0 0;cursor:pointer}
+.u-tab:hover{color:var(--txt);background:var(--surf2)}
+.u-tab[aria-selected="true"]{background:var(--bg);color:var(--accent-text);border-color:var(--accent-line);box-shadow:inset 0 2px 0 var(--accent)}
+.u-tab:focus-visible{outline:2px solid var(--accent-text);outline-offset:-2px}
+.u-pane{display:none;padding-top:14px}.u-pane.on{display:block}
+#pane-plan .wrap,#pane-track .wrap{max-width:none;margin:0;padding:0}
+
+</style>
+</head>
+<body>
+<div class="u-wrap">
+  <div class="hdr">
+    <div class="hdr-left"><div class="hdr-title"><div class="hdr-bar"></div>خطتك ومتابعتك — Nader Mohamed</div></div>
+    <button class="dark-btn" id="dBtn" onclick="toggleDark()"><span class="ico">🌙</span><span id="dLbl">داكن</span></button>
+  </div>
+  <div class="u-tabs" role="tablist" aria-label="أقسام الملف">
+    <button class="u-tab" role="tab" id="tab-plan" aria-selected="true" onclick="showTab('plan')">🍽️ خطة التغذية</button>
+    <button class="u-tab" role="tab" id="tab-track" aria-selected="false" tabindex="-1" onclick="showTab('track')">📊 المتابعة والتقييم</button>
+  </div>
+  <section class="u-pane on" id="pane-plan" role="tabpanel" aria-labelledby="tab-plan"><div class="u-hint">اضغط على "استبدل" بجانب أي صنف: ابحث بالاسم أو تنقّل بين المجموعات، وستجد الكمية المكافئة بنفس المغذي الأساسي مع فرق السعرات بجانب كل بديل</div>
+<div class="wrap">
+
+<div class="day-bar">
+  <div class="db-item"><div class="db-v" id="ds-cal">1826</div><div class="db-l">سعرات</div></div>
+  <div class="db-item"><div class="db-v" id="ds-p">159.9ج</div><div class="db-l">بروتين</div></div>
+  <div class="db-item"><div class="db-v" id="ds-c">173.8ج</div><div class="db-l">كارب</div></div>
+  <div class="db-item"><div class="db-v" id="ds-f">52.6ج</div><div class="db-l">دهون</div></div>
+</div>
+<div id="meals-root"></div>
+<div class="footer">هذه الخطة مُعدّة خصيصاً لك — يُنصح باستشارتي قبل أي تعديل جوهري</div>
+</div>
+
+
+</section>
+  <section class="u-pane" id="pane-track" role="tabpanel" aria-labelledby="tab-track">
+<div class="wrap">
+  
+  <div class="sub">سجّل بياناتك أسبوعياً — يتم الحفظ تلقائياً في هذا المتصفح. عند الانتهاء اضغط "حفظ وتحميل الملف" وأرسله لمدربك.</div>
+
+  <div id="weeksContainer"></div>
+
+  <div class="save-row">
+    <button class="save-btn" onclick="saveAndDownload()">💾 حفظ وتحميل الملف</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+
+</section>
+</div>
+<script>
+function showTab(k){
+  var ks=['plan','track'];
+  ks.forEach(function(x){
+    document.getElementById('pane-'+x).classList.toggle('on',x===k);
+    var b=document.getElementById('tab-'+x); b.setAttribute('aria-selected',x===k?'true':'false'); b.tabIndex=x===k?0:-1;
+  });
+  window.scrollTo(0,0);
+}
+document.addEventListener('keydown',function(e){
+  if(!(e.target&&e.target.classList&&e.target.classList.contains('u-tab')))return;
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  e.preventDefault();
+  var k=document.getElementById('pane-plan').classList.contains('on')?'track':'plan';
+  showTab(k); document.getElementById('tab-'+k).focus();
+});
+if(location.hash==='#track')showTab('track');
+</script>
+<script>
+const DB = {"protein":[{"n":"صدر دجاج مشوي","cal":165,"p":31,"c":0,"f":3.6,"tags":["gf","lf"],"prep":"cook","cost":2,"id":"f_6ubityzdbp"},{"n":"بيض مسلوق","cal":78,"p":6.3,"c":0.6,"f":5.3,"tags":["veg","gf","lf"],"prep":"cook","cost":1,"u":"حبة","srv":1,"id":"f_yknvpyntv0"},{"n":"تونة معلبة في الماء","cal":116,"p":26,"c":0,"f":1,"tags":["gf","lf"],"prep":"ready","cost":2,"id":"f_1mh7f8z38yx"},{"n":"لحم بقري قليل الدهن","cal":215,"p":26,"c":0,"f":12,"tags":["gf","lf"],"prep":"cook","cost":3,"id":"f_2xw234j07p"},{"n":"جبن قريش","cal":98,"p":11,"c":3,"f":4,"tags":["gf","veg"],"prep":"ready","cost":2,"id":"f_13ope33zzzj"},{"n":"سمك سلمون مشوي","cal":208,"p":20,"c":0,"f":13,"tags":["gf","lf"],"prep":"cook","cost":3,"id":"f_l6f10k12e6"},{"n":"ديك رومي مشوي","cal":135,"p":30,"c":0,"f":1,"tags":["gf","lf"],"prep":"cook","cost":2,"id":"f_yppggcmm5z"},{"n":"جمبري مطبوخ","cal":99,"p":24,"c":0,"f":0.3,"tags":["gf","lf"],"prep":"cook","cost":3,"id":"f_fnrfxkit07"},{"n":"عدس مطبوخ","cal":116,"p":9,"c":20,"f":0.4,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_4m6ko8g017"},{"n":"حمص مطبوخ","cal":164,"p":9,"c":27,"f":2.6,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_1rbvpi744e6"},{"n":"فول مدمس","cal":110,"p":8,"c":18,"f":0.5,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_203y4uphbhe"},{"n":"سردين معلب","cal":208,"p":25,"c":0,"f":11,"tags":["gf","lf"],"prep":"ready","cost":1,"id":"f_1z2y6u14tt4"},{"n":"بياض البيض","cal":52,"p":11,"c":0.7,"f":0.2,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"u":"حبة","srv":1,"id":"f_27190jylsgn"},{"n":"سمك بلطي مشوي","cal":96,"p":20,"c":0,"f":1.7,"tags":["gf","lf"],"prep":"cook","cost":1,"id":"f_bi75q61ppl"},{"n":"كبدة دجاج مطبوخة","cal":172,"p":24,"c":1,"f":7.6,"tags":["gf","lf"],"prep":"cook","cost":1,"id":"f_y20jthgdb6"}],"carb":[{"n":"أرز أبيض مطبوخ","cal":130,"p":2.7,"c":28,"f":0.3,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_c149775jap"},{"n":"أرز بني مطبوخ","cal":123,"p":2.6,"c":26,"f":0.9,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_24ijfzkslp"},{"n":"شوفان","cal":389,"p":17,"c":66,"f":7,"tags":["lf","veg"],"prep":"cook","cost":1,"id":"f_kfmm73fseg"},{"n":"خبز أسمر","cal":247,"p":13,"c":41,"f":3.4,"tags":["veg"],"prep":"ready","cost":1,"id":"f_p8i788o6ms"},{"n":"خبز أبيض","cal":265,"p":9,"c":49,"f":3.2,"tags":["veg"],"prep":"ready","cost":1,"id":"f_m403v56htp"},{"n":"بطاطس حلوة مطبوخة","cal":90,"p":2,"c":21,"f":0.1,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_2eo4vi6w92g"},{"n":"بطاطس مطبوخة","cal":87,"p":1.9,"c":20,"f":0.1,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_yvrgjhk6bt"},{"n":"كورن فليكس","cal":357,"p":8,"c":84,"f":0.4,"tags":["lf","veg"],"prep":"ready","cost":2,"id":"f_138ehpacxpu"},{"n":"معكرونة قمح كامل مطبوخة","cal":124,"p":5,"c":26,"f":1,"tags":["veg"],"prep":"cook","cost":1,"id":"f_1ebkhipemcg"},{"n":"كينوا مطبوخة","cal":120,"p":4.4,"c":21,"f":1.9,"tags":["gf","lf","veg"],"prep":"cook","cost":3,"id":"f_v3lice8oo3"},{"n":"برغل مطبوخ","cal":83,"p":3,"c":18,"f":0.2,"tags":["lf","veg"],"prep":"cook","cost":1,"id":"f_1xppvkkvsim"},{"n":"عيش بلدي","cal":245,"p":8.5,"c":50,"f":1.2,"tags":["veg","lf"],"prep":"ready","cost":1,"id":"f_y1muvejy64"},{"n":"فريكة مطبوخة","cal":90,"p":3.3,"c":19,"f":0.4,"tags":["lf","veg"],"prep":"cook","cost":2,"id":"f_r369c7ko85"},{"n":"مكرونة بيضاء مطبوخة","cal":158,"p":5.8,"c":31,"f":0.9,"tags":["veg"],"prep":"cook","cost":1,"id":"f_1gg2999zdac"},{"n":"كريم اوف رايس (Cream of Rice)","cal":370,"p":6.3,"c":81.7,"f":0.5,"tags":["veg","gf"],"prep":"cook","cost":2,"id":"f_1psgam5x8ot"},{"n":"ارز بسمتي نيء","cal":355,"p":8,"c":80,"f":0.5,"tags":["veg","gf","lf"],"prep":"cook","cost":3,"id":"f_1sfahxgj474"},{"n":"تمر مجفف","cal":282,"p":2.5,"c":66.9,"f":0.4,"tags":["veg","gf","lf"],"prep":"ready","cost":2,"id":"f_q3x0q37ce5"},{"n":"تمر رطب","cal":142,"p":0.9,"c":37,"f":0.1,"tags":["veg","gf","lf"],"prep":"ready","cost":2,"id":"f_gjrjed7i2i"},{"n":"أرز ابيض نيء","cal":365,"p":7.1,"c":80,"f":0.7,"tags":["veg","gf","lf"],"prep":"cook","cost":2,"id":"f_27y6b7h0dok"},{"id":"n_mbsbfzs52q","n":"عسل","cal":304,"p":0.3,"c":82.4,"f":0,"tags":[],"prep":"ready","cost":2}],"fat":[{"n":"زيت زيتون بكر","cal":884,"p":0,"c":0,"f":100,"tags":["gf","lf","veg"],"prep":"ready","cost":2,"id":"f_2fn1ijmdj25"},{"n":"زيت عباد الشمس","cal":884,"p":0,"c":0,"f":100,"tags":["gf","lf","veg"],"prep":"ready","cost":1,"id":"f_u9caek138g"},{"n":"زبدة فول سوداني","cal":588,"p":25,"c":20,"f":50,"tags":["gf","lf","veg"],"nuts":true,"prep":"ready","cost":2,"id":"f_2a8ff5e1d0v"},{"n":"فول سوداني محمص","cal":567,"p":26,"c":16,"f":49,"tags":["gf","lf","veg"],"nuts":true,"prep":"ready","cost":1,"id":"f_ktujlat2po"},{"n":"لوز","cal":579,"p":21,"c":22,"f":50,"tags":["gf","lf","veg"],"nuts":true,"prep":"ready","cost":3,"id":"f_28vrnojk6ke"},{"n":"جوز","cal":654,"p":15,"c":14,"f":65,"tags":["gf","lf","veg"],"nuts":true,"prep":"ready","cost":3,"id":"f_1hmf64u0qgf"},{"n":"أفوكادو","cal":160,"p":2,"c":9,"f":15,"tags":["gf","lf","veg"],"prep":"ready","cost":3,"id":"f_j07hursgsl"},{"n":"طحينة","cal":595,"p":17,"c":21,"f":54,"tags":["gf","lf","veg"],"nuts":true,"prep":"ready","cost":2,"id":"f_w42fz0q7wx"},{"n":"كاجو","cal":553,"p":18,"c":30,"f":44,"tags":["gf","lf","veg"],"nuts":true,"prep":"ready","cost":3,"id":"f_1c5pu6eiuk5"},{"n":"بذور الكتان","cal":534,"p":18,"c":29,"f":42,"tags":["gf","lf","veg"],"prep":"ready","cost":2,"id":"f_1zcboz8mo5s"},{"n":"زبدة لوز","cal":614,"p":21,"c":19,"f":56,"tags":["gf","lf","veg"],"nuts":true,"prep":"ready","cost":3,"id":"f_27ls4a6obec"},{"n":"بذور الشيا","cal":486,"p":17,"c":42,"f":31,"tags":["gf","lf","veg"],"prep":"ready","cost":3,"id":"f_1t817upqh1d"},{"id":"n_cz41vha14l","n":"مشكل مكسرات","cal":630,"p":30,"c":18,"f":53.3,"tags":[],"prep":"ready","cost":2}],"dairy":[{"n":"حليب كامل الدسم","cal":61,"p":3.2,"c":4.8,"f":3.3,"tags":["gf"],"prep":"ready","cost":1,"u":"مل","id":"f_o7jkhdsufs"},{"n":"حليب خالي الدسم","cal":35,"p":3.4,"c":5,"f":0.1,"tags":["gf"],"prep":"ready","cost":1,"u":"مل","id":"f_rxud7bx8hq"},{"n":"زبادي يوناني كامل الدسم","cal":97,"p":9,"c":4,"f":5,"tags":["gf"],"prep":"ready","cost":2,"id":"f_wu3muod03"},{"n":"زبادي عادي","cal":61,"p":3.5,"c":4.7,"f":3.3,"tags":["gf"],"prep":"ready","cost":1,"id":"f_za4tdiepvw"},{"n":"جبنة بيضاء","cal":264,"p":14,"c":4,"f":21,"tags":["gf"],"prep":"ready","cost":2,"id":"f_1intrawzrl3"},{"n":"جبن قريش","cal":98,"p":11,"c":3,"f":4,"tags":["gf"],"prep":"ready","cost":2,"id":"f_2botjh1abyz"},{"n":"لبنة","cal":166,"p":7,"c":4,"f":14,"tags":["gf"],"prep":"ready","cost":1,"id":"f_1ehkajwfxz5"},{"n":"قشطة","cal":340,"p":2.7,"c":2.8,"f":36,"tags":["gf"],"prep":"ready","cost":2,"id":"f_1l6d5rfhgsq"},{"n":"موزاريلا","cal":280,"p":28,"c":2.2,"f":17,"tags":["gf"],"prep":"ready","cost":3,"id":"f_e8f7buqn9u"},{"n":"زبادي خالي الدسم","cal":35,"p":3.5,"c":4.9,"f":0.1,"tags":["gf"],"prep":"ready","cost":1,"id":"f_9d4z6mqpu8"},{"n":"كريم تشيز","cal":342,"p":5.9,"c":4.1,"f":34,"tags":["gf"],"prep":"ready","cost":3,"id":"f_24s6b1s6c42"},{"n":"جهينه زبادي لايت","cal":54,"p":3.4,"c":5.3,"f":1.6,"tags":["gf"],"prep":"ready","cost":2,"id":"f_2fymfsvvdfs"},{"n":"لبنة المراعي كاملة الدسم","cal":198,"p":5.9,"c":4.4,"f":17.3,"tags":["gf"],"prep":"ready","cost":3,"id":"f_1yptlqi7hi3"},{"n":"لبنة بوك (Puck Labneh) كاملة الدسم","cal":188,"p":8,"c":6.6,"f":14,"tags":["gf"],"prep":"ready","cost":2,"id":"f_2d3ywhvyoxi"},{"n":"لبنة كيري كاملة الدسم","cal":230,"p":5.5,"c":3,"f":22,"tags":["gf"],"prep":"ready","cost":2,"id":"f_11zheij7ctj"},{"n":"زبادي يوناني خالي الدسم","cal":61,"p":10.3,"c":3.6,"f":0.4,"tags":["gf"],"prep":"ready","cost":3,"id":"f_2ahoxwzczfn"}],"veg":[{"n":"بروكلي مطبوخ","cal":34,"p":2.8,"c":7,"f":0.4,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_m9t9ib0344"},{"n":"سبانخ طازجة","cal":23,"p":2.9,"c":3.6,"f":0.4,"tags":["gf","lf","veg"],"prep":"ready","cost":1,"id":"f_1cm3ubiwx40"},{"n":"خيار","cal":15,"p":0.7,"c":3.6,"f":0.1,"tags":["gf","lf","veg"],"prep":"ready","cost":1,"id":"f_qw22wkigwj"},{"n":"طماطم","cal":18,"p":0.9,"c":3.9,"f":0.2,"tags":["gf","lf","veg"],"prep":"ready","cost":1,"id":"f_p9o2eijdzk"},{"n":"كوسة مطبوخة","cal":17,"p":1.2,"c":3.1,"f":0.3,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_1v6tew7k44n"},{"n":"جزر","cal":41,"p":0.9,"c":10,"f":0.2,"tags":["gf","lf","veg"],"prep":"ready","cost":1,"id":"f_1mq5dbaicmp"},{"n":"فلفل ألوان","cal":31,"p":1,"c":6,"f":0.3,"tags":["gf","lf","veg"],"prep":"ready","cost":1,"id":"f_13bdgnaxuhv"},{"n":"خس","cal":15,"p":1.4,"c":2.9,"f":0.2,"tags":["gf","lf","veg"],"prep":"ready","cost":1,"id":"f_manffyhnrs"},{"n":"باذنجان مطبوخ","cal":35,"p":0.8,"c":8.7,"f":0.2,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_azrdx6826a"},{"n":"ملوخية مطبوخة","cal":27,"p":2.4,"c":4.9,"f":0.1,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_19zh17nte0q"},{"n":"قرنبيط مطبوخ","cal":25,"p":1.9,"c":5,"f":0.3,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_10kxjxcq0le"},{"n":"فاصوليا خضراء مطبوخة","cal":35,"p":1.9,"c":8,"f":0.1,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_c64ls6s4ni"},{"n":"بازلاء مطبوخة","cal":84,"p":5.4,"c":15,"f":0.4,"tags":["gf","lf","veg"],"prep":"cook","cost":1,"id":"f_1d8ljbyxlai"},{"n":"فطر مطبوخ","cal":28,"p":3.6,"c":5.3,"f":0.5,"tags":["gf","lf","veg"],"prep":"cook","cost":2,"id":"f_ymlesz4vl3"},{"n":"خضروات","cal":65,"p":2.5,"c":14,"f":0.4,"tags":["veg","gf","lf"],"prep":"ready","cost":1,"id":"f_1q7q7ibcoya"}],"fruit":[{"n":"موز","cal":89,"p":1.1,"c":23,"f":0.3,"tags":["gf","lf","veg"],"prep":"ready","cost":1,"id":"f_24wbrp3p83z"},{"n":"تفاح","cal":52,"p":0.3,"c":14,"f":0.2,"tags":["gf","lf","veg"],"prep":"ready","cost":1,"id":"f_zc30s8we2"},{"n":"برتقال","cal":47,"p":0.9,"c":12,"f":0.1,"tags":["gf","lf","veg"],"prep":"ready","cost":1,"id":"f_18yey7ftf2s"},{"n":"مانجو","cal":60,"p":0.8,"c":15,"f":0.4,"tags":["gf","lf","veg"],"prep":"ready","cost":2,"id":"f_1lu9al1x9h5"},{"n":"فراولة","cal":32,"p":0.7,"c":8,"f":0.3,"tags":["gf","lf","veg"],"prep":"ready","cost":2,"id":"f_iz1wrrmktf"},{"n":"عنب","cal":69,"p":0.7,"c":18,"f":0.2,"tags":["gf","lf","veg"],"prep":"ready","cost":2,"id":"f_2bfuxr5mnhk"},{"n":"بطيخ","cal":30,"p":0.6,"c":8,"f":0.2,"tags":["gf","lf","veg"],"prep":"ready","cost":1,"id":"f_ejiardyid0"},{"n":"كيوي","cal":61,"p":1.1,"c":15,"f":0.5,"tags":["gf","lf","veg"],"prep":"ready","cost":2,"id":"f_avz0s9vyff"},{"n":"خوخ","cal":39,"p":0.9,"c":10,"f":0.3,"tags":["gf","lf","veg"],"prep":"ready","cost":2,"id":"f_1nul73jt30p"},{"n":"أناناس","cal":50,"p":0.5,"c":13,"f":0.1,"tags":["gf","lf","veg"],"prep":"ready","cost":2,"id":"f_258k1r76r1b"},{"n":"رمان","cal":83,"p":1.7,"c":19,"f":1.2,"tags":["gf","lf","veg"],"prep":"ready","cost":2,"id":"f_1vqps1ne5vk"},{"n":"تين طازج","cal":74,"p":0.8,"c":19,"f":0.3,"tags":["gf","lf","veg"],"prep":"ready","cost":2,"id":"f_1uladw1rjg3"}],"snacks":[{"n":"balance protein shots","cal":280,"p":20,"c":43,"f":3,"tags":[],"prep":"ready","cost":2,"u":"كيس","srv":1,"id":"f_1j2vb3faflx"},{"n":"balance protein puffs","cal":280,"p":15,"c":37,"f":9,"tags":[],"prep":"ready","cost":2,"u":"كيس","srv":1,"id":"f_2d2s5ooe8sk"},{"n":"balance protein crackers","cal":280,"p":16,"c":38,"f":9,"tags":[],"prep":"ready","cost":2,"u":"كيس","srv":1,"id":"f_wshy5tu6ar"},{"n":"Laperva Oats Protein","cal":238,"p":23,"c":23,"f":6.4,"tags":[],"prep":"ready","cost":3,"u":"حبة","srv":1,"id":"f_1o6lpe3j6cv"},{"n":"ندى حليب البروتين السادة","cal":69,"p":8.5,"c":8.7,"f":0.5,"tags":[],"prep":"ready","cost":3,"id":"f_1cnoixgteni"},{"n":"ندى زبادي يوناني قليل الدسم بنكهة الفراولة","cal":98,"p":6,"c":14,"f":2,"tags":[],"prep":"ready","cost":2,"id":"f_1bgfytz7yq8"},{"n":"Laperva Iso Protein","cal":112,"p":28,"c":0,"f":0,"tags":[],"prep":"ready","cost":3,"u":"حبة","srv":1,"id":"f_1n0bwep8y3u"}]};
+const PLAN = [{"title":"وجبة 1","items":[{"grp":"carb","foodName":"خبز أسمر","foodIdx":3,"qty":60,"u":"ج"},{"grp":"protein","foodName":"بيض مسلوق","foodIdx":1,"qty":2,"u":"حبة"},{"grp":"dairy","foodName":"زبادي يوناني كامل الدسم","foodIdx":2,"qty":150,"u":"ج"}]},{"title":"وجبة 2","items":[{"grp":"carb","foodName":"ارز بسمتي نيء","foodIdx":15,"qty":75,"u":"ج"},{"grp":"protein","foodName":"صدر دجاج مشوي","foodIdx":0,"qty":200,"u":"ج"},{"grp":"veg","foodName":"خضروات","foodIdx":14,"qty":300,"u":"ج"},{"grp":"fat","foodName":"زيت زيتون بكر","foodIdx":0,"qty":18,"u":"ج"}]},{"title":"وجبة 3","items":[{"grp":"protein","foodName":"صدر دجاج مشوي","foodIdx":0,"qty":150,"u":"ج"},{"grp":"carb","foodName":"ارز بسمتي نيء","foodIdx":15,"qty":50,"u":"ج"}]}];
+const GMETA = [{"k":"protein","n":"بروتين","sub":"لحوم · أسماك · بقوليات","bar":"#D85A30","sel":"#FAECE7","tc":"#993C1D"},{"k":"carb","n":"كارب","sub":"حبوب · خبز · بطاطس","bar":"#BA7517","sel":"#FAEEDA","tc":"#854F0B"},{"k":"fat","n":"دهون","sub":"مكسرات · زيوت · أفوكادو","bar":"#378ADD","sel":"#E6F1FB","tc":"#185FA5"},{"k":"dairy","n":"ألبان","sub":"حليب · زبادي · جبن","bar":"#7F77DD","sel":"#EEEDFE","tc":"#534AB7"},{"k":"veg","n":"خضروات","sub":"خضار طازجة ومطبوخة","bar":"#639922","sel":"#EAF3DE","tc":"#3B6D11"},{"k":"fruit","n":"فاكهة","sub":"فواكه طازجة","bar":"#D4537E","sel":"#FBEAF0","tc":"#993556"},{"k":"snacks","n":"سناكس","sub":"بروتين بار · منتجات جاهزة","bar":"#7B5EA7","sel":"#EDE8F5","tc":"#4A2D7A"}];
+const PM = {"protein":"p","carb":"c","fat":"f","dairy":"p","veg":"c","fruit":"c","snacks":"p"};
+const PML = {p:"بروتين",c:"كارب",f:"دهون"};
+const COLORS = ['#D85A30','#BA7517','#378ADD','#7F77DD','#639922','#D4537E'];
+function pcts(f){const t=f.p*4+f.c*4+f.f*9||1;return{p:f.p*4/t*100,c:f.c*4/t*100,f:f.f*9/t*100};}
+function similarity(orig,alt,gk,pmOverride){
+  const pm=pmOverride||PM[gk],o=pcts(orig),a=pcts(alt);
+  const pd=Math.abs(o[pm]-a[pm]);
+  const od=(Math.abs(o.p-a.p)+Math.abs(o.c-a.c)+Math.abs(o.f-a.f)-pd)/2;
+  return Math.round(Math.max(0,Math.min(100,100-pd*.6-od*.4)));
+}
+function macAt(f,q){const d=f.srv?1:100;return{cal:Math.round(f.cal*q/d),p:Math.round(f.p*q/d*10)/10,c:Math.round(f.c*q/d*10)/10,f:Math.round(f.f*q/d*10)/10};}
+const SwapEngine = (function createSwapEngine({ PM, GROUP_KEYS, macAt, similarity }) {
+  const SWAP_CONFIG = {
+    minDomGrams: 2,            // أقل كمية للمغذي الأساسي (لكل 100غ أو لكل وحدة) ليصلح الصنف للمكافأة
+    maxQtyGrams: 1500,         // سقف الكمية المكافئة للأصناف بالجرام/المل
+    maxQtyUnits: 20,           // سقف الكمية المكافئة للأصناف بالوحدة (srv)
+    autoOverrideGroups: ['protein', 'dairy'], // مجموعات يُسمح فيها باشتقاق المغذي الأساسي تلقائياً
+    overrideRatio: 2,          // يتجاوز المغذي الآخر الافتراضي إذا كان جراماته ≥ ضعف جرامات الافتراضي
+    overrideMinGrams: 5,       // ... وبحد أدنى 5 جرام
+    round: { units: 0.5, small: 1, large: 5, smallBelow: 20 }, // خطوات تقريب الكمية
+    drift: { warnKcal: 40, warnPct: 10, highKcal: 100, highPct: 20 }, // يجب تحقق الشرطين معاً
+  };
+
+  const MACROS = ['p', 'c', 'f'];
+  const KCAL_PER_G = { p: 4, c: 4, f: 9 };
+  const num = v => (typeof v === 'number' && isFinite(v) ? v : 0);
+  const unitBase = food => (food && food.srv ? 1 : 100);
+  const nameKey = n => String(n == null ? '' : n).trim().replace(/\s+/g, ' ').toLowerCase();
+
+  /* ---------- المغذي الأساسي للصنف ---------- */
+  // الأولوية: food.dm (يدوي) ← اشتقاق تلقائي في protein/dairy فقط ← PM[grp]
+  function dominantMacro(food, grp) {
+    if (food && MACROS.includes(food.dm)) return food.dm;
+    const def = PM[grp] || 'p';
+    if (!food || !SWAP_CONFIG.autoOverrideGroups.includes(grp)) return def;
+    const { overrideRatio, overrideMinGrams } = SWAP_CONFIG;
+    const baseG = num(food[def]);
+    let pick = def, pickKcal = -1;
+    for (const m of MACROS) {
+      if (m === def) continue;
+      const g = num(food[m]);
+      if (g >= overrideMinGrams && g >= overrideRatio * baseG && g * KCAL_PER_G[m] > pickKcal) {
+        pick = m; pickKcal = g * KCAL_PER_G[m];
+      }
+    }
+    return pick;
+  }
+
+  // أصناف يختلف مغذيها الأساسي عن افتراضي مجموعتها (للمراجعة اليدوية)
+  function auditDominantMacros(db) {
+    const out = [];
+    for (const grp of Object.keys(db || {})) {
+      (db[grp] || []).forEach((food, idx) => {
+        if (!food) return;
+        const dm = dominantMacro(food, grp), def = PM[grp] || 'p';
+        if (dm !== def) out.push({ grp, idx, name: food.n, groupDefault: def, dm, explicit: MACROS.includes(food.dm) });
+      });
+    }
+    return out;
+  }
+
+  /* ---------- تقريب الكمية ---------- */
+  function roundQty(raw, food) {
+    const r = SWAP_CONFIG.round;
+    if (food && food.srv) return Math.max(r.units, Math.round(raw / r.units) * r.units);
+    const step = raw < r.smallBelow ? r.small : r.large;
+    return Math.max(r.small, Math.round(raw / step) * step);
+  }
+
+  /* ---------- انحراف السعرات ---------- */
+  function kcalDrift(om, am) {
+    const diff = Math.round(num(am.cal) - num(om.cal));
+    const pct = om.cal > 0 ? (diff / om.cal) * 100 : (diff === 0 ? 0 : Math.sign(diff) * 100);
+    const a = Math.abs(diff), ap = Math.abs(pct), d = SWAP_CONFIG.drift;
+    const level = (a >= d.highKcal && ap >= d.highPct) ? 'high'
+                : (a >= d.warnKcal && ap >= d.warnPct) ? 'warn' : 'ok';
+    return { diff, pct: Math.round(pct * 10) / 10, level };
+  }
+  const DRIFT_CLASS = { ok: 'g', warn: 'o', high: 'r' }; // نفس أصناف CSS الحالية
+  function fmtKcalDrift(drift) {
+    if (!drift || drift.diff === 0) return '0 سعرة';
+    return (drift.diff > 0 ? '+' : '-') + Math.abs(drift.diff) + ' سعرة';
+  }
+
+  /* ---------- الكمية المكافئة ---------- */
+  // mode: 'macro' (المغذي الأساسي للأصل) | 'cal' (تكافؤ سعرات كالسلوك القديم)
+  function computeEquivalent(origFood, origGrp, qty, candFood, mode = 'macro') {
+    const dm = dominantMacro(origFood, origGrp);
+    const origBase = unitBase(origFood), candBase = unitBase(candFood);
+    const origDomPer = num(origFood[dm]);
+    let useMode = mode, fellBack = false;
+    if (useMode === 'macro' && origDomPer < SWAP_CONFIG.minDomGrams) { useMode = 'cal'; fellBack = true; }
+
+    let raw;
+    if (useMode === 'macro') {
+      const candDom = num(candFood[dm]);
+      if (candDom < SWAP_CONFIG.minDomGrams) return { ok: false, reason: 'no-dominant-macro', dm };
+      raw = (origDomPer * qty / origBase) / candDom * candBase;
+    } else {
+      const candCal = num(candFood.cal);
+      if (candCal <= 0) return { ok: false, reason: 'no-calories', dm };
+      raw = (num(origFood.cal) * qty / origBase) / candCal * candBase;
+    }
+    if (!(raw > 0) || !isFinite(raw)) return { ok: false, reason: 'bad-qty', dm };
+
+    const eq = roundQty(raw, candFood);
+    const max = candFood.srv ? SWAP_CONFIG.maxQtyUnits : SWAP_CONFIG.maxQtyGrams;
+    if (eq > max) return { ok: false, reason: 'too-large', dm };
+    return { ok: true, eq, raw, dm, mode: useMode, fellBack };
+  }
+
+  /* ---------- المرشحون ---------- */
+  // نفس المجموعة أولاً ثم بقية المجموعات (عند allGroups)، بدون الصنف الأصلي وبدون تكرار الأسماء بين المجموعات
+  function listCandidates(db, origGrp, origIdx, { allGroups = false } = {}) {
+    const out = [];
+    const origFood = db && db[origGrp] && db[origGrp][origIdx];
+    if (!origFood) return out;
+
+    (db[origGrp] || []).forEach((food, idx) => {
+      if (food && idx !== origIdx) out.push({ grp: origGrp, idx, food, sameGroup: true });
+    });
+    if (!allGroups) return out;
+
+    const seen = new Set((db[origGrp] || []).filter(Boolean).map(f => nameKey(f.n)));
+    const order = [...GROUP_KEYS, ...Object.keys(db)];
+    for (const grp of [...new Set(order)]) {
+      if (grp === origGrp || !Array.isArray(db[grp])) continue;
+      db[grp].forEach((food, idx) => {
+        if (!food) return;
+        const key = nameKey(food.n);
+        if (seen.has(key)) return;
+        seen.add(key);
+        out.push({ grp, idx, food, sameGroup: false });
+      });
+    }
+    return out;
+  }
+
+  /* ---------- بديل واحد ---------- */
+  function buildSwap(origFood, origGrp, qty, cand, { mode = 'macro' } = {}) {
+    const r = computeEquivalent(origFood, origGrp, qty, cand.food, mode);
+    if (!r.ok) return null;
+    const om = macAt(origFood, qty);
+    const am = macAt(cand.food, r.eq);
+    return {
+      alt: cand.food, grp: cand.grp, idx: cand.idx, sameGroup: !!cand.sameGroup,
+      eq: r.eq, raw: r.raw, u: cand.food.u || null, am,
+      sc: similarity(origFood, cand.food, origGrp, r.dm),
+      dm: r.dm, mode: r.mode, fellBack: r.fellBack,
+      domDiff: Math.round((am[r.dm] - om[r.dm]) * 10) / 10,
+      drift: kcalDrift(om, am),
+    };
+  }
+
+  /* ---------- كل البدائل مرتبة ---------- */
+  function getAlternatives(db, origGrp, origIdx, qty, opts = {}) {
+    const { allGroups = false, mode = 'macro' } = opts;
+    const origFood = db && db[origGrp] && db[origGrp][origIdx];
+    const empty = { dm: null, mode, fellBack: false, om: null, items: [], skipped: 0 };
+    if (!origFood || !(qty > 0)) return empty;
+
+    const dm = dominantMacro(origFood, origGrp);
+    const om = macAt(origFood, qty);
+    const fellBack = mode === 'macro' && num(origFood[dm]) < SWAP_CONFIG.minDomGrams;
+    const items = [];
+    let skipped = 0;
+    for (const cand of listCandidates(db, origGrp, origIdx, { allGroups })) {
+      const s = buildSwap(origFood, origGrp, qty, cand, { mode });
+      if (s) items.push(s); else skipped++;
+    }
+    items.sort((a, b) =>
+      (a.sameGroup === b.sameGroup ? 0 : a.sameGroup ? -1 : 1) ||
+      (b.sc - a.sc) ||
+      (Math.abs(a.drift.diff) - Math.abs(b.drift.diff)));
+    return { dm, mode: fellBack ? 'cal' : mode, fellBack, om, items, skipped };
+  }
+
+  return { SWAP_CONFIG, dominantMacro, auditDominantMacros, roundQty, kcalDrift, DRIFT_CLASS, fmtKcalDrift, computeEquivalent, listCandidates, buildSwap, getAlternatives };
+})({ PM, GROUP_KEYS: Object.keys(DB), macAt, similarity });
+(function clientMain() {
+  const PAGE = 25; // عدد البدائل الظاهرة في كل دفعة
+
+  let planState = PLAN.map(meal => ({
+    title: meal.title,
+    items: meal.items.map(it => ({ ...it, swapOpen: false, swapped: false, swapQuery: '', swapScope: 'same', swapLimit: PAGE, _res: null }))
+  }));
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  // توحيد النص العربي للبحث: بدون تشكيل/تطويل، وتوحيد الألف والياء والتاء المربوطة
+  function normAr(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[ً-ٰٟـ]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  function dayTot() {
+    let cal = 0, p = 0, c = 0, f = 0;
+    planState.forEach(meal => meal.items.forEach(it => {
+      const food = DB[it.grp]?.[it.foodIdx];
+      if (!food) return;
+      const m = macAt(food, it.qty);
+      cal += m.cal; p += m.p; c += m.c; f += m.f;
+    }));
+    return { cal: Math.round(cal), p: Math.round(p * 10) / 10, c: Math.round(c * 10) / 10, f: Math.round(f * 10) / 10 };
+  }
+  function updateDayBar() {
+    const t = dayTot();
+    document.getElementById('ds-cal').textContent = t.cal;
+    document.getElementById('ds-p').textContent = t.p + 'ج';
+    document.getElementById('ds-c').textContent = t.c + 'ج';
+    document.getElementById('ds-f').textContent = t.f + 'ج';
+  }
+
+  function grpInfo(k) { return GMETA.find(g => g.k === k) || { k, n: k, sel: '#eee', tc: '#333' }; }
+
+  // نتائج المحرك للصنف المفتوح (تُحفظ مؤقتاً حتى لا تُحسب مع كل ضغطة مفتاح)
+  function getRes(it) {
+    if (!it._res) it._res = SwapEngine.getAlternatives(DB, it.grp, it.foodIdx, it.qty, { allGroups: it.swapScope === 'all' });
+    return it._res;
+  }
+  function filteredAlts(it) {
+    const items = getRes(it).items;
+    const toks = normAr(it.swapQuery).split(' ').filter(Boolean);
+    if (!toks.length) return items;
+    return items.filter(a => { const nm = normAr(a.alt.n); return toks.every(t => nm.indexOf(t) !== -1); });
+  }
+
+  // جسم لوحة الاستبدال (أزرار النطاق + العدّاد + القائمة) — يُعاد رسمه وحده أثناء الكتابة دون لمس خانة البحث
+  function swapBodyHtml(mIdx, iIdx) {
+    const it = planState[mIdx].items[iIdx];
+    const food = DB[it.grp]?.[it.foodIdx];
+    if (!food) return '';
+    const res = getRes(it);
+    const dm = res.dm || 'p';
+    const origMac = macAt(food, it.qty);
+    const maxM = Math.max(origMac.p, origMac.c, origMac.f, 1);
+    const all = filteredAlts(it);
+    const shown = all.slice(0, it.swapLimit);
+    const maxMAll = Math.max(...shown.map(a => Math.max(a.am.p, a.am.c, a.am.f)), maxM);
+    const hasQ = normAr(it.swapQuery) !== '';
+
+    const chips = `<div class="sp-scope">
+      <button class="sp-chip ${it.swapScope === 'same' ? 'on' : ''}" onclick="setSwapScope(${mIdx},${iIdx},'same')">نفس المجموعة</button>
+      <button class="sp-chip ${it.swapScope === 'all' ? 'on' : ''}" onclick="setSwapScope(${mIdx},${iIdx},'all')">كل المجموعات</button>
+    </div>`;
+
+    let list;
+    if (!shown.length) {
+      list = '<div class="no-alts">' + (hasQ ? 'لا توجد نتائج مطابقة للبحث' : 'لا توجد بدائل متاحة') +
+        (it.swapScope === 'same' ? '<button class="sp-chip" onclick="setSwapScope(' + mIdx + ',' + iIdx + ',\'all\')">ابحث في كل المجموعات</button>' : '') + '</div>';
+    } else {
+      list = shown.map((a, rk) => {
+        const scCl = a.sc >= 85 ? 'sc-h' : a.sc >= 65 ? 'sc-m' : 'sc-l';
+        const bclr = a.sc >= 85 ? 'var(--bar-h)' : a.sc >= 65 ? 'var(--bar-m)' : 'var(--bar-l)';
+        const cid = `cp-${mIdx}-${iIdx}-${rk}`;
+        const dfStr = mk => {
+          const d = a.am[mk] - origMac[mk];
+          const pct = Math.abs(d) / Math.max(origMac[mk], .5) * 100;
+          const cls = pct < 15 ? 'g' : pct < 35 ? 'o' : 'r';
+          return `<span class="${cls}">${d >= 0 ? '+' : ''}${Math.round(d * 10) / 10}ج</span>`;
+        };
+        const cmpHtml = ['p', 'c', 'f'].map(mk => {
+          const lbl = { p: 'بروتين', c: 'كارب', f: 'دهون' };
+          const oc = { p: '#D85A30', c: '#BA7517', f: '#378ADD' };
+          const ac = { p: '#F0997B', c: '#FAC775', f: '#85B7EB' };
+          const ow = Math.round(origMac[mk] / maxMAll * 100);
+          const aw = Math.round(a.am[mk] / maxMAll * 100);
+          return `<div class="cmp-row2">
+              <div class="cmp-lbl2"><b>${lbl[mk]}</b><span>أصلي ${origMac[mk]}ج → بديل ${a.am[mk]}ج</span></div>
+              <div class="cmp-bar-r"><span class="cmp-nm" style="border-right:3px solid ${oc[mk]}">أصلي</span><div class="cmp-trk"><div class="cmp-fill" style="width:${ow}%;background:${oc[mk]}"></div></div><span class="cmp-v">${origMac[mk]}ج</span></div>
+              <div class="cmp-bar-r"><span class="cmp-nm" style="border-right:3px solid ${ac[mk]}">بديل</span><div class="cmp-trk"><div class="cmp-fill" style="width:${aw}%;background:${ac[mk]}"></div></div><span class="cmp-v">${a.am[mk]}ج</span></div>
+            </div>`;
+        }).join('');
+        const gTag = a.sameGroup ? '' : (g => `<span class="grp-mini" style="background:${g.sel};color:${g.tc}">${esc(g.n)}</span>`)(grpInfo(a.grp));
+        return `<div class="alt-row">
+            <div class="alt-top">
+              <div class="alt-rank ${rk === 0 ? 'first' : ''}">${rk + 1}</div>
+              <div class="alt-detail">
+                <div class="alt-name">${esc(a.alt.n)}${gTag}</div>
+                <div class="alt-qty-row">
+                  <span class="alt-eqq">${a.eq}${esc(a.u || 'ج')}</span>
+                  <span class="alt-meta" style="font-size:11px">سعرات <b>${a.am.cal}</b></span>
+                  <span class="alt-meta" style="font-size:11px">${PML[dm]}: <b>${a.am[dm]}ج</b></span>
+                  <span class="kdrift kd-${a.drift.level}" title="فرق السعرات عن الصنف الأصلي">${SwapEngine.fmtKcalDrift(a.drift)}</span>
+                </div>
+                <div class="alt-diff-row">
+                  <span class="alt-diff">بروتين ${dfStr('p')}</span>
+                  <span class="alt-diff">كارب ${dfStr('c')}</span>
+                  <span class="alt-diff">دهون ${dfStr('f')}</span>
+                </div>
+                <div class="alt-bar-wrap"><div class="alt-bar-fill" style="width:${a.sc}%;background:${bclr}"></div></div>
+                <button class="cmp-btn" onclick="toggleCmp('${cid}',this)">عرض مقارنة الماكرو</button>
+                <div class="cmp-panel" id="${cid}">${cmpHtml}</div>
+              </div>
+              <div class="alt-actions">
+                <span class="sc-badge ${scCl}">${a.sc}%</span>
+                <button class="choose-btn" onclick="chooseAlt(${mIdx},${iIdx},'${a.grp}',${a.idx},${a.eq})">اختر</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    const more = all.length > shown.length
+      ? `<button class="sp-more" onclick="moreAlts(${mIdx},${iIdx})">عرض المزيد (${all.length - shown.length} متبقي)</button>` : '';
+    const count = all.length ? `<div class="sp-count">يظهر ${shown.length} من ${all.length}</div>` : '';
+    return chips + count + list + more;
+  }
+
+  function swapPanelHtml(mIdx, iIdx) {
+    const it = planState[mIdx].items[iIdx];
+    const res = getRes(it);
+    const dm = res.dm || 'p';
+    const title = 'بدائل بنفس ' + PML[dm] + (res.fellBack ? ' (بالسعرات)' : '') + ' — الأقرب أولاً:';
+    return `<div class="sp-head"><div class="sp-title">${title}</div><button class="sp-close" onclick="closeSwap()">✕ إلغاء</button></div>
+          <input class="sp-search" id="sp-q-${mIdx}-${iIdx}" type="search" autocomplete="off" enterkeyhint="search" placeholder="🔍 ابحث عن بديل بالاسم…" oninput="onSwapSearch(${mIdx},${iIdx},this.value)">
+          <div id="sp-body-${mIdx}-${iIdx}">${swapBodyHtml(mIdx, iIdx)}</div>`;
+  }
+
+  function render() {
+    updateDayBar();
+    document.getElementById('meals-root').innerHTML = planState.map((meal, mIdx) => {
+      const color = COLORS[mIdx % COLORS.length];
+      let mCal = 0, mP = 0, mC = 0, mF = 0;
+      meal.items.forEach(it => {
+        const food = DB[it.grp]?.[it.foodIdx];
+        if (!food) return;
+        const m = macAt(food, it.qty);
+        mCal += m.cal; mP += m.p; mC += m.c; mF += m.f;
+      });
+      const itemsHtml = meal.items.map((it, iIdx) => {
+        const food = DB[it.grp]?.[it.foodIdx];
+        if (!food) return '';
+        const m = macAt(food, it.qty);
+        const gi = grpInfo(it.grp);
+        const swOpen = it.swapOpen;
+        return `<div>
+        <div class="item-row">
+          <span class="grp-tag" style="background:${gi.sel};color:${gi.tc}">${esc(gi.n)}</span>
+          <span class="item-name">${esc(food.n)}${it.swapped ? '<span class="swapped-tag">مستبدل</span>' : ''}</span>
+          <span class="item-qty">${it.qty}${esc(food.u || 'ج')}</span>
+          <div class="item-mac">
+            <span class="im">🔥<b>${m.cal}</b></span>
+            <span class="im">P<b>${m.p}</b></span>
+            <span class="im">C<b>${m.c}</b></span>
+            <span class="im">F<b>${m.f}</b></span>
+          </div>
+          <button class="swap-btn ${swOpen ? 'open' : ''}" onclick="toggleSwap(${mIdx},${iIdx})">${swOpen ? '✕ إغلاق' : '⇄ استبدل'}</button>
+        </div>
+        <div class="swap-panel ${swOpen ? 'on' : ''}">
+          ${swOpen ? swapPanelHtml(mIdx, iIdx) : ''}
+        </div>
+      </div>`;
+      }).join('');
+      return `<div class="meal-card">
+      <div class="meal-hdr">
+        <div class="meal-color" style="background:${color}"></div>
+        <span class="meal-name">${esc(meal.title)}</span>
+        <div class="meal-mac">
+          <span>🔥<b>${Math.round(mCal)}</b></span>
+          <span>P<b>${Math.round(mP * 10) / 10}</b></span>
+          <span>C<b>${Math.round(mC * 10) / 10}</b></span>
+          <span>F<b>${Math.round(mF * 10) / 10}</b></span>
+        </div>
+      </div>
+      ${itemsHtml}
+    </div>`;
+    }).join('');
+  }
+
+  function refreshBody(mIdx, iIdx) {
+    const el = document.getElementById('sp-body-' + mIdx + '-' + iIdx);
+    if (el) el.innerHTML = swapBodyHtml(mIdx, iIdx); else render();
+  }
+
+  function toggleCmp(id, btn) {
+    const el = document.getElementById(id); if (!el) return;
+    const on = el.classList.toggle('on');
+    btn.textContent = on ? 'إخفاء مقارنة الماكرو' : 'عرض مقارنة الماكرو';
+  }
+
+  function resetSwapUi(it) { it.swapQuery = ''; it.swapScope = 'same'; it.swapLimit = PAGE; it._res = null; }
+  function closeAllSwaps() {
+    let any = false;
+    planState.forEach(m => m.items.forEach(it => { if (it.swapOpen) { it.swapOpen = false; resetSwapUi(it); any = true; } }));
+    return any;
+  }
+
+  function toggleSwap(mIdx, iIdx) {
+    const cur = planState[mIdx].items[iIdx];
+    const willOpen = !cur.swapOpen;
+    closeAllSwaps();
+    if (willOpen) { resetSwapUi(cur); cur.swapOpen = true; }
+    render();
+    if (!willOpen) return;
+    setTimeout(() => {
+      const panel = document.querySelectorAll('.swap-panel.on')[0];
+      panel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      // التركيز التلقائي على البحث للحاسوب فقط (على الجوال يفتح الكيبورد ويقفز بالصفحة)
+      try {
+        if (window.matchMedia && window.matchMedia('(pointer:fine)').matches) {
+          document.getElementById('sp-q-' + mIdx + '-' + iIdx)?.focus({ preventScroll: true });
+        }
+      } catch (e) {}
+    }, 40);
+  }
+
+  function closeSwap() { if (closeAllSwaps()) render(); }
+
+  function onSwapSearch(mIdx, iIdx, v) {
+    const it = planState[mIdx].items[iIdx];
+    it.swapQuery = v; it.swapLimit = PAGE;
+    refreshBody(mIdx, iIdx);
+  }
+  function setSwapScope(mIdx, iIdx, scope) {
+    const it = planState[mIdx].items[iIdx];
+    if (it.swapScope === scope) return;
+    it.swapScope = scope; it.swapLimit = PAGE; it._res = null;
+    refreshBody(mIdx, iIdx);
+  }
+  function moreAlts(mIdx, iIdx) {
+    planState[mIdx].items[iIdx].swapLimit += PAGE;
+    refreshBody(mIdx, iIdx);
+  }
+
+  function chooseAlt(mIdx, iIdx, newGrp, newFoodIdx, newQty) {
+    if (!DB[newGrp]?.[newFoodIdx]) return;
+    const it = planState[mIdx].items[iIdx];
+    it.grp = newGrp;
+    it.foodIdx = newFoodIdx;
+    it.qty = newQty;
+    it.swapOpen = false;
+    it.swapped = true;
+    resetSwapUi(it);
+    render();
+  }
+
+  // Esc يغلق لوحة البدائل المفتوحة دون اختيار
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (closeAllSwaps()) render();
+  });
+  // النقر خارج اللوحة يلغي الاستبدال (العنصر الذي أُعيد رسمه قبل وصول الحدث لا يُعدّ نقراً خارجياً)
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (!t || t.isConnected === false) return;
+    if (t.closest && t.closest('.swap-panel, .swap-btn')) return;
+    if (closeAllSwaps()) render();
+  });
+
+  const _mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme:dark)') : null;
+  function isDarkNow() {
+    const a = document.documentElement.getAttribute('data-theme');
+    return a ? a === 'dark' : !!(_mq && _mq.matches);
+  }
+  function syncThemeBtn() { document.getElementById('dLbl').textContent = isDarkNow() ? 'فاتح' : 'داكن'; }
+  function toggleDark() {
+    const next = isDarkNow() ? 'light' : 'dark';       // manual choice overrides the device preference
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncThemeBtn();
+  }
+  (function () {
+    let s = null;
+    try { s = localStorage.getItem('theme'); } catch (e) {}
+    if (s === 'dark' || s === 'light') document.documentElement.setAttribute('data-theme', s);
+    syncThemeBtn();                               // otherwise the CSS follows prefers-color-scheme by itself
+    if (_mq && _mq.addEventListener) _mq.addEventListener('change', syncThemeBtn);
+  })();
+  function safeRender() {
+    try {
+      render();
+      if (!planState.length) {
+        document.getElementById('meals-root').innerHTML = '<p class="msg-muted">لا توجد وجبات في هذه الخطة</p>';
+      }
+    } catch (e) {
+      document.getElementById('meals-root').innerHTML = '<p class="msg-err">حدث خطأ في عرض الخطة: ' + e.message + '</p>';
+    }
+  }
+  // the page's inline onclick="…" attributes call these
+  // (isDarkNow / syncThemeBtn stay global too: the unified file's tracking section may call them)
+  Object.assign(window, { toggleCmp, toggleSwap, closeSwap, onSwapSearch, setSwapScope, moreAlts, chooseAlt, toggleDark, isDarkNow, syncThemeBtn });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', safeRender);
+  } else {
+    safeRender();
+  }
+})();
+</script>
+<script>
+const EVAL_FIELDS = [{"key":"progress","label":"تطورك","sub":"1 إلى 5 — 5 راضٍ جداً","options":[["1","1"],["2","2"],["3","3"],["4","4"],["5","5"]]},{"key":"sleep","label":"النوم","sub":"","options":[["met","أخذت احتياجي"],["notmet","لم أخذ احتياجي"]],"note":"النوم ما نقيّم جودته بعدد الساعات. النوم يعتمد على كفاءته أو فعاليته، وهذا يعتمد على إنك لما تصحى من النوم تحس نفسك نشيط مو خامل وتبي ترجع تنام خلال اليوم."},{"key":"hunger","label":"مستوى الجوع","sub":"1 إلى 5 — 5 عالي","options":[["1","1"],["2","2"],["3","3"],["4","4"],["5","5"]]},{"key":"hydration","label":"الالتزام بالتغذية والسوائل","sub":"","options":[["met","التزمت باحتياجي"],["notmet","لم ألتزم باحتياجي"]],"macros":true},{"key":"energy","label":"الطاقة خارج النادي","sub":"1 إلى 5 — 5 عالية","options":[["1","1"],["2","2"],["3","3"],["4","4"],["5","5"]]}];
+const MACRO_FIELDS = [{"key":"cal","lbl":"Cal","title":"السعرات الحرارية الإجمالية","step":"1"},{"key":"p","lbl":"P","title":"البروتين (جم)","step":"1"},{"key":"c","lbl":"C","title":"الكاربوهيدرات (جم)","step":"1"},{"key":"f","lbl":"F","title":"الدهون (جم)","step":"1"},{"key":"w","lbl":"W","title":"المياه المستهدفة (لتر)","step":"0.1"}];
+const MEASUREMENT_FIELDS = [{"key":"chest","label":"الصدر","en":"Chest","hint":"حول أعرض نقطة في الصدر، والشريط مستقيم وأفقي"},{"key":"waist","label":"الخصر","en":"Waist","hint":"حول أضيق نقطة في الجذع (غالباً فوق السرّة)، بدون شدّ البطن"},{"key":"hips","label":"الأرداف","en":"Hips","hint":"حول أعرض نقطة في الأرداف"},{"key":"arm","label":"الذراع","en":"Arm","hint":"منتصف الذراع العلوي بين الكتف والكوع، والذراع مرتخية"},{"key":"thigh","label":"الفخذ","en":"Thigh","hint":"أعلى الفخذ تحت ثنية الأرداف مباشرة"}];
+const INITIAL_DATA = {"clientName":"Nader Mohamed","exportedAt":1795285206947,"targets":{"cardio":"","steps":""},"weeks":[{"photos":[null,null,null,null],"days":[{"weight":null,"cardio":null,"steps":null,"note":""},{"weight":null,"cardio":null,"steps":null,"note":""},{"weight":null,"cardio":null,"steps":null,"note":""},{"weight":null,"cardio":null,"steps":null,"note":""},{"weight":null,"cardio":null,"steps":null,"note":""},{"weight":null,"cardio":null,"steps":null,"note":""},{"weight":null,"cardio":null,"steps":null,"note":""}],"macros":{"cal":1826,"p":160,"c":174,"f":53,"w":null},"eval":{"progress":null,"sleep":null,"hunger":null,"hydration":null,"energy":null}}]};
+const STORAGE_KEY = 'tracking_data_' + (INITIAL_DATA.clientName||'client').replace(/[^a-zA-Z0-9؀-ۿ]/g,'_');
+
+function loadState() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    if (s) return JSON.parse(s);
+  } catch(e) {}
+  return JSON.parse(JSON.stringify(INITIAL_DATA));
+}
+
+let state = loadState();
+// Phase 21: a NEW cycle's file opened in the browser that still holds the previous cycle must show the new week.
+// Must run BEFORE the identity step below (it compares the saved stamp with the file's stamp). Client data is never deleted.
+const _reconcile = reconcileStateWithFile(state, INITIAL_DATA, isWeekEmpty);
+// The file's identity (client name + export time) always comes from the file itself, never from an older saved state,
+// so the saved/returned file keeps exactly the stamp the coach exported it with
+applyFileIdentity(state, INITIAL_DATA);
+// Coach targets come from the file itself (so a newer file always shows the latest targets)
+if (INITIAL_DATA.targets) state.targets = INITIAL_DATA.targets;
+if (!state.targets) state.targets = { cardio: '', steps: '' };
+// Nutrition numbers are set by the coach (read-only here): make sure every week has them,
+// and let a newer file refresh the still-empty last week
+state.weeks.forEach(w => { if (!w.macros) w.macros = { cal:null, p:null, c:null, f:null, w:null }; });
+// body measurements are optional: files/plans from before this feature simply have none
+state.weeks.forEach(w => {
+  if (w.measurements) {
+    w.measurements = normalizeMeasurements(w.measurements);
+    if (isMeasurementsBlank(w.measurements)) delete w.measurements;
+  }
+});
+// the end-of-week note is optional: files from before this feature have none; junk (non-text / blank) is dropped
+state.weeks.forEach(w => {
+  const n = normalizeClientNotes(w.clientNotes);
+  if (n) w.clientNotes = n; else delete w.clientNotes;
+});
+(function () {
+  const iw = INITIAL_DATA.weeks && INITIAL_DATA.weeks[INITIAL_DATA.weeks.length - 1];
+  const sw = state.weeks[state.weeks.length - 1];
+  if (iw && iw.macros && sw && isWeekEmpty(sw)) sw.macros = iw.macros;
+})();
+
+function persist() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function weekAvg(week, field, decimals) {
+  field = field || 'weight';
+  const f = Math.pow(10, decimals === undefined ? 1 : decimals);
+  const vals = week.days.map(d => parseFloat(d[field])).filter(v => !isNaN(v));
+  if (!vals.length) return null;
+  return Math.round((vals.reduce((a,b)=>a+b,0) / vals.length) * f) / f;
+}
+
+function isBlank(v) { return v === null || v === '' || v === undefined; }
+
+function isWeekEmpty(week) {
+  const daysEmpty = week.days.every(d => isBlank(d.weight) && isBlank(d.cardio) && isBlank(d.steps) && !d.note);
+  const evalEmpty = Object.values(week.eval || {}).every(v => v === null || v === '');
+  // macros are coach-owned and never count as client data; a note the client wrote does
+  return daysEmpty && evalEmpty && isMeasurementsBlank(week.measurements) && !normalizeClientNotes(week.clientNotes);
+}
+
+async function compressImageFile(file) {
+  const MAX = 1200, Q = 0.85;
+  const original = await new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => rej(r.error || new Error('read'));
+    r.readAsDataURL(file);
+  });
+  try {
+    const img = await new Promise((res, rej) => {
+      const i = new Image();
+      i.onload = () => res(i);
+      i.onerror = () => rej(new Error('decode'));
+      i.src = original;
+    });
+    let w = img.naturalWidth, h = img.naturalHeight;
+    if (!w || !h) return original;
+    const scale = Math.min(1, MAX / Math.max(w, h));
+    w = Math.max(1, Math.round(w * scale));
+    h = Math.max(1, Math.round(h * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';            // transparent PNGs would turn black in JPEG
+    ctx.fillRect(0, 0, w, h);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, w, h);
+    let out = canvas.toDataURL('image/webp', Q);
+    // Unsupported types silently fall back to PNG, so check what we actually got.
+    if (out.indexOf('data:image/webp') !== 0) out = canvas.toDataURL('image/jpeg', Q);
+    if (out.indexOf('data:image/') !== 0) return original;
+    // Already-small image that did not need resizing: keep whichever is smaller.
+    return (scale < 1 || out.length < original.length) ? out : original;
+  } catch (e) {
+    return original;
+  }
+}
+
+function applyFileIdentity(state, fileData) {
+  if (!state || typeof state !== 'object') return state;
+  var f = fileData && typeof fileData === 'object' ? fileData : {};
+  if (typeof f.clientName === 'string' && f.clientName.trim()) state.clientName = f.clientName;
+  if (typeof f.exportedAt === 'number' && isFinite(f.exportedAt) && f.exportedAt > 0) state.exportedAt = f.exportedAt;
+  else delete state.exportedAt;
+  return state;
+}
+
+function reconcileStateWithFile(state, fileData, isEmpty) {
+  const res = { action: 'none', changed: false };
+  const stamp = function (v) { return (typeof v === 'number' && isFinite(v) && v > 0) ? v : null; };
+  if (!state || typeof state !== 'object' || !fileData || typeof fileData !== 'object') return res;
+  const fs = stamp(fileData.exportedAt), ss = stamp(state.exportedAt);
+  if (fs === null) { res.action = 'unknown'; return res; }
+  if (ss === fs) { res.action = 'same'; return res; }
+  if (ss !== null && ss > fs) { res.action = 'older-file'; return res; }
+  const fw = Array.isArray(fileData.weeks) && fileData.weeks.length ? fileData.weeks[fileData.weeks.length - 1] : null;
+  if (!fw || typeof fw !== 'object') { res.action = 'no-week'; return res; }
+  const fresh = JSON.parse(JSON.stringify(fw));
+  if (!Array.isArray(state.weeks)) state.weeks = [];
+  if (!state.weeks.length) {
+    state.weeks.push(fresh);
+    res.action = 'adopted';
+  } else {
+    const li = state.weeks.length - 1, last = state.weeks[li];
+    const junk = !last || typeof last !== 'object';
+    let empty = false;
+    if (!junk && typeof isEmpty === 'function') { try { empty = !!isEmpty(last); } catch (e) { empty = false; } }
+    if (junk || empty) {
+      if (!junk && Array.isArray(last.photos) && last.photos.some(function (p) { return !!p; })) fresh.photos = last.photos.slice();
+      state.weeks[li] = fresh;
+      res.action = 'replaced';
+    } else {
+      state.weeks.push(fresh);
+      res.action = 'appended';
+    }
+  }
+  res.weekIndex = state.weeks.length - 1;
+  state.exportedAt = fs;
+  res.changed = true;
+  return res;
+}
+
+function normalizeClientNotes(v) {
+  if (typeof v !== 'string') return '';
+  const s = v.replace(/\r\n?/g, '\n').trim();
+  return s.length > 3000 ? s.slice(0, 3000) : s;
+}
+
+function parseMeasurementValue(value) {
+  if (value === null || value === undefined) return null;
+  const s = String(value).trim().replace(',', '.');
+  if (!/^\d{1,3}(\.\d+)?$/.test(s)) return null;
+  const v = Number(s);
+  if (!(v >= 10 && v <= 250)) return null;
+  return Math.round(v * 10) / 10;
+}
+
+function normalizeMeasurements(m) {
+  const keys = ['chest', 'waist', 'hips', 'arm', 'thigh'];
+  const out = {};
+  for (const k of keys) out[k] = parseMeasurementValue(m && typeof m === 'object' ? m[k] : null);
+  return out;
+}
+
+function isMeasurementsBlank(m) {
+  const n = normalizeMeasurements(m);
+  return Object.keys(n).every(k => n[k] === null);
+}
+
+function measurementIcon(key) {
+  const rings = {
+    chest: '<ellipse cx="24" cy="24" rx="9.6" ry="2.8"/>',
+    waist: '<ellipse cx="24" cy="33" rx="8.2" ry="2.4"/>',
+    hips:  '<ellipse cx="24" cy="46" rx="11.5" ry="3"/>',
+    arm:   '<ellipse cx="10.55" cy="27" rx="3.9" ry="1.7" transform="rotate(10.2 10.55 27)"/>',
+    thigh: '<ellipse cx="18.6" cy="55" rx="4.9" ry="1.9"/>'
+  };
+  const ring = rings[key];
+  if (!ring) return '';
+  return '<svg class="m-icon" viewBox="0 0 48 72" width="34" height="51" fill="none" stroke="currentColor" stroke-width="1.3" ' +
+    'stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+    '<g opacity=".6">' +
+      '<circle cx="24" cy="8" r="5"/>' +
+      '<path d="M14 18 Q24 14 34 18 L31.5 34 L35.5 48 L12.5 48 L16.5 34 Z"/>' +
+      '<path d="M9.6 19.5 L14.2 19.5 L10.4 40 L6 40 Z"/>' +
+      '<path d="M38.4 19.5 L33.8 19.5 L37.6 40 L42 40 Z"/>' +
+      '<path d="M13.5 49 L23.3 49 L21.8 70 L16.5 70 Z"/>' +
+      '<path d="M34.5 49 L24.7 49 L26.2 70 L31.5 70 Z"/>' +
+    '</g>' +
+    '<g style="stroke:var(--m-tape,#D6AE80)" stroke-width="1.8" stroke-dasharray="2.4 1.8">' + ring + '</g>' +
+    '</svg>';
+}
+
+// Client side = plain inputs + the icon showing where the tape goes. No comparisons, no previous weeks, no differences.
+function measurementsCard(week, wIdx, dis) {
+  const m = normalizeMeasurements(week.measurements);
+  const items = MEASUREMENT_FIELDS.map(function (f) {
+    return '<div class="m-item" title="' + esc(f.hint) + '">' + measurementIcon(f.key) +
+      '<span class="m-label">' + f.label + '</span>' +
+      '<span class="m-field"><input type="number" step="0.1" min="10" max="250" inputmode="decimal" ' + dis +
+      ' value="' + (m[f.key] === null ? '' : m[f.key]) + '" placeholder="—" aria-label="' + f.label + ' (سم)"' +
+      ' onchange="updateMeasurement(' + wIdx + ',\'' + f.key + '\',this)"><span class="m-unit">سم</span></span></div>';
+  }).join('');
+  return '<div class="m-card"><div class="m-card-hd"><span class="m-card-title">📏 قياسات الجسم (سم)</span></div>' +
+    '<div class="m-note">قِس بالسنتيمتر والشريط ملاصق للجسم دون شدّ — الخط المتقطع في كل رسم يوضّح مكان مرور الشريط</div>' +
+    '<div class="m-grid">' + items + '</div></div>';
+}
+
+function updateMeasurement(wIdx, key, el) {
+  const w = state.weeks[wIdx];
+  if (!w) return;
+  const raw = String(el.value == null ? '' : el.value).trim();
+  const v = parseMeasurementValue(raw);
+  if (raw !== '' && v === null) { showToast('قيمة غير صحيحة — أدخل رقماً بين 10 و 250 سم'); renderWeeks(); return; }
+  const m = normalizeMeasurements(w.measurements);
+  m[key] = v;
+  if (isMeasurementsBlank(m)) delete w.measurements; else w.measurements = m;
+  el.value = v === null ? '' : v;
+  persist();
+}
+
+// End-of-week note. Typing only updates memory (cheap) and saves to the browser after a short pause or on blur;
+// the file download reads the boxes again, so the last words typed are never lost.
+var _wkNotesTimer = null;
+function wkNotesAutoGrow(el) {
+  if (!el || !el.style) return;
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight + 2, Math.round(window.innerHeight * 0.6)) + 'px';
+}
+function wkNotesInput(wIdx, el, commit) {
+  const w = state.weeks[wIdx];
+  if (!w || !el) return;
+  const v = String(el.value == null ? '' : el.value);
+  if (v.trim()) w.clientNotes = v; else delete w.clientNotes;
+  wkNotesAutoGrow(el);
+  clearTimeout(_wkNotesTimer);
+  if (commit) persist(); else _wkNotesTimer = setTimeout(persist, 500);
+}
+function wkNotesFlush() {
+  clearTimeout(_wkNotesTimer);
+  state.weeks.forEach(function (w, i) {
+    const el = document.getElementById('wkNotes' + i);
+    if (el && !el.disabled) { const v = String(el.value == null ? '' : el.value); if (v.trim()) w.clientNotes = v; else delete w.clientNotes; }
+    const n = normalizeClientNotes(w.clientNotes);
+    if (n) w.clientNotes = n; else delete w.clientNotes;
+  });
+}
+
+function triggerWeekPhotoUpload(wIdx, photoIdx) {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = async () => {
+    const file = input.files[0];
+    if (!file) return;
+    const dataUrl = await compressImageFile(file);
+    if (!state.weeks[wIdx].photos) state.weeks[wIdx].photos = [null,null,null,null];
+    state.weeks[wIdx].photos[photoIdx] = dataUrl;
+    persist();
+    renderWeeks();
+  };
+  input.click();
+}
+
+function removeWeekPhoto(wIdx, photoIdx) {
+  if (!state.weeks[wIdx].photos) return;
+  state.weeks[wIdx].photos[photoIdx] = null;
+  persist();
+  renderWeeks();
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function renderWeeks() {
+  const container = document.getElementById('weeksContainer');
+  const photoLabels = ['أمام','خلف','جانب يمين','جانب شمال'];
+  container.innerHTML = state.weeks.map((week, wIdx) => {
+    const isLast = wIdx === state.weeks.length - 1;
+    const locked = !isLast && !isWeekEmpty(week);
+    const dis = locked ? 'disabled' : '';
+    if (!week.photos) week.photos = [null,null,null,null];
+
+    const photosHtml = week.photos.map((src,pIdx) => `
+      <div class="photo-box" ${locked ? '' : `onclick="triggerWeekPhotoUpload(${wIdx},${pIdx})"`}>
+        ${src
+          ? `<img src="${src}">${locked ? '' : `<button class="photo-remove" onclick="event.stopPropagation();removeWeekPhoto(${wIdx},${pIdx})">&times;</button>`}`
+          : `<span class="photo-placeholder">📷<br>${photoLabels[pIdx]}</span>`}
+      </div>
+    `).join('');
+
+    const dayRows = week.days.map((d,dIdx) => `
+      <tr>
+        <td>اليوم ${dIdx+1}</td>
+        <td><input type="number" step="0.1" ${dis} value="${d.weight ?? ''}" placeholder="كجم" onchange="updateDay(${wIdx},${dIdx},'weight',this.value)"></td>
+        <td><input type="number" step="any" ${dis} value="${d.cardio ?? ''}" placeholder="—" onchange="updateDay(${wIdx},${dIdx},'cardio',this.value)"></td>
+        <td><input type="number" step="1" ${dis} value="${d.steps ?? ''}" placeholder="—" onchange="updateDay(${wIdx},${dIdx},'steps',this.value)"></td>
+        <td><input type="text" ${dis} value="${esc(d.note)}" placeholder="ملحوظة..." onchange="updateDay(${wIdx},${dIdx},'note',this.value)"></td>
+      </tr>
+    `).join('');
+
+    const avg = weekAvg(week);
+    const avgCardio = weekAvg(week, 'cardio', 1);
+    const avgSteps = weekAvg(week, 'steps', 0);
+    const tg = state.targets || {};
+    const tgCardio = tg.cardio ? `<span class="tgt">الهدف: ${esc(tg.cardio)}</span>` : '';
+    const tgSteps = tg.steps ? `<span class="tgt">الهدف: ${esc(tg.steps)}</span>` : '';
+
+    const evalRows = EVAL_FIELDS.map(f => {
+      let extra = '';
+      if (f.macros) {
+        const mc = week.macros || {};
+        extra = `<td class="eval-extra"><div class="macro-strip">${MACRO_FIELDS.map(m => `<div class="macro-chip" title="${esc(m.title)}"><span class="macro-lbl">${m.lbl}</span><span class="macro-val">${isBlank(mc[m.key]) ? '—' : esc(mc[m.key])}</span></div>`).join('')}</div></td>`;
+      } else if (f.note) {
+        extra = `<td class="eval-extra"><span class="eval-note">${esc(f.note)}</span></td>`;
+      }
+      return `
+      <tr>
+        <td class="eval-label">${f.label}${f.sub ? `<span class="eval-sub">${f.sub}</span>` : ''}</td>
+        <td style="padding:6px 10px"${extra ? '' : ' colspan="2"'}>
+          <select ${dis} onchange="updateEval(${wIdx},'${f.key}',this.value)">
+            <option value="">— اختر —</option>
+            ${f.options.map(([val,label]) => `<option value="${val}" ${week.eval[f.key]===val?'selected':''}>${label}</option>`).join('')}
+          </select>
+        </td>
+        ${extra}
+      </tr>`;
+    }).join('');
+
+    const notesHtml = '<div class="notes-card"><label class="notes-title" for="wkNotes' + wIdx + '">📝 ملاحظات إضافية للمدرب عن هذا الأسبوع</label>' +
+      '<textarea id="wkNotes' + wIdx + '" rows="4" maxlength="3000" dir="auto" ' + dis +
+      ' placeholder="اكتب هنا أي تفاصيل أو صعوبات واجهتك هذا الأسبوع: التزامك بالأكل، الجوع، النوم، التمارين، أو أي شيء تحب أن يعرفه مدربك…"' +
+      ' oninput="wkNotesInput(' + wIdx + ',this,false)" onchange="wkNotesInput(' + wIdx + ',this,true)">\n' + esc(week.clientNotes) + '</textarea></div>';
+
+    return `
+    <div class="week-block">
+      <div class="week-hd ${locked?'readonly':''}">الأسبوع ${wIdx+1}${locked ? ' (مُرسل سابقاً)' : ''}</div>
+      ${locked ? '<div class="locked-note">تم إرسال هذا الأسبوع من قبل — للمراجعة فقط</div>' : ''}
+      <div class="week-photos-section">
+        <div class="week-photos-title">📸 صور هذا الأسبوع</div>
+        <div class="photos-grid">${photosHtml}</div>
+      </div>
+      ${measurementsCard(week, wIdx, dis)}
+      <table>
+        <thead><tr><th>اليوم</th><th>الوزن</th><th>الكارديو${tgCardio}</th><th>الخطوات${tgSteps}</th><th>حدث غير اعتيادي</th></tr></thead>
+        <tbody>
+          ${dayRows}
+          <tr class="avg-row"><td>المتوسط</td><td>${avg !== null ? avg + ' كجم' : '—'}</td><td>${avgCardio !== null ? avgCardio : '—'}</td><td>${avgSteps !== null ? avgSteps : '—'}</td><td></td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th colspan="3">قيم التالي أسبوعياً</th></tr></thead>
+        <tbody>${evalRows}</tbody>
+      </table>
+      ${notesHtml}
+    </div>`;
+  }).join('');
+}
+
+function updateDay(wIdx, dIdx, field, value) {
+  if (field === 'weight' || field === 'cardio' || field === 'steps') {
+    const v = parseFloat(value);
+    state.weeks[wIdx].days[dIdx][field] = isNaN(v) ? null : v;
+  } else {
+    state.weeks[wIdx].days[dIdx].note = value;
+  }
+  persist();
+  renderWeeks();
+}
+
+function updateEval(wIdx, key, value) {
+  state.weeks[wIdx].eval[key] = value || null;
+  persist();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 3000);
+}
+
+function saveAndDownload() {
+  wkNotesFlush();
+  persist();
+  let html = document.documentElement.outerHTML;
+  // '<' is escaped so free text (a note containing a closing script tag) can never break the saved file
+  const freshDataScript = 'const INITIAL_DATA = ' + JSON.stringify(state).replace(/</g, '\\u003c') + ';';
+  // function replacer: a note containing $& or $$ must be copied literally, not interpreted as a replacement pattern
+  html = html.replace(/const INITIAL_DATA = \{[\s\S]*?\};(?=\s*\n\s*const STORAGE_KEY)/, function () { return freshDataScript; });
+  const blob = new Blob(['<!DOCTYPE html>\n' + html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'متابعة-' + (state.clientName||'عميل').replace(/[^a-zA-Z0-9\u0600-\u06FF]/g,'_') + '-محدثة.html';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('تم حفظ الملف ✓ — أرسله الآن لمدربك');
+}
+
+if (_reconcile.changed) persist();
+renderWeeks();
+if (_reconcile.changed) showToast(_reconcile.action === 'appended' ? 'ملف متابعة جديد — أُضيف أسبوع جديد وبقي أسبوعك السابق كما هو' : 'ملف متابعة جديد — تم تحديث الأسبوع');
+</script>
+</body>
+</html>
