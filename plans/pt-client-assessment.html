@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استمارة التقييم الشامل للعميل | PT Client Assessment</title>
+
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-muted: #f1f5f9;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+      --font-ar: "Cairo", "IBM Plex Sans Arabic", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      --font-en: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="en"] body {
+      font-family: var(--font-en);
+    }
+
+    /* ================= TOP TOOLBAR ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 9px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #115e59;
+    }
+
+    /* ================= PAGE CONTAINER ================= */
+    .page-wrap {
+      max-width: 900px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+    }
+
+    /* ================= HEADER ================= */
+    .doc-header {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 16px 22px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .doc-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .header-date-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-date-field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .header-date-field input[type="text"] {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 4px 10px;
+      font-size: 13px;
+      border-radius: 6px;
+      width: 150px;
+      text-align: center;
+    }
+
+    .header-date-field input[type="text"]::placeholder {
+      color: #94a3b8;
+    }
+
+    /* ================= SECTIONS ================= */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-subtle);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .coach-only-tag {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .section-body {
+      padding: 12px 16px 14px;
+    }
+
+    .subsection-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 10px 0 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+
+    .subsection-title:first-child {
+      margin-top: 0;
+    }
+
+    /* ================= GRIDS & FIELDS ================= */
+    .grid {
+      display: grid;
+      gap: 9px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .field label,
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .req {
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 50px;
+    }
+
+    .input-unit {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-unit input {
+      padding-inline-end: 40px;
+    }
+
+    .unit-tag {
+      position: absolute;
+      inset-inline-end: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    /* ================= CHIPS & OPTIONS ================= */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .chip-grid.inline-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .chip-grid.inline-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .chip-option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .chip-option input {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--accent);
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .chip-option:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    /* ================= SCALE (1-5) ================= */
+    .scale-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .scale-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 29px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .scale-btn input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scale-btn:has(input:checked) {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* ================= PAR-Q ================= */
+    .parq-list {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .parq-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 11px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .parq-item:last-child {
+      border-bottom: none;
+    }
+
+    .parq-item:nth-child(even) {
+      background: var(--surface-subtle);
+    }
+
+    .parq-q {
+      font-size: 12px;
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+    }
+
+    .parq-idx {
+      font-weight: 800;
+      color: var(--ink-muted);
+      min-width: 15px;
+    }
+
+    .yn-toggle {
+      display: inline-flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .yn-opt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 50px;
+      padding: 2px 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .yn-opt input {
+      width: 12px;
+      height: 12px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .yn-opt.yn-yes:has(input:checked) {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .yn-opt.yn-no:has(input:checked) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ================= TABLES (MATRIX & WEIGHT LOG) ================= */
+    .matrix-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+    }
+
+    .matrix-table thead th {
+      background: var(--surface-subtle);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .matrix-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .matrix-table td.center,
+    .matrix-table th.center {
+      text-align: center;
+      width: 72px;
+    }
+
+    .matrix-table td.ex-name {
+      font-weight: 700;
+      direction: ltr;
+      text-align: start;
+      width: 26%;
+    }
+
+    .matrix-table input[type="radio"] {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--accent);
+    }
+
+    .matrix-table input[type="text"] {
+      padding: 3px 6px;
+      font-size: 11.5px;
+    }
+
+    /* ================= WAIVER & SIGNATURE ================= */
+    .waiver-box {
+      padding: 8px 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .sig-line-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    .sig-slot {
+      border-top: 1px solid #475569;
+      padding-top: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .grid-4, .chip-grid, .chip-grid.inline-3 {
+        grid-template-columns: 1fr;
+      }
+      .col-span-2 { grid-column: auto; }
+      .parq-item { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+
+    /* ================= STRICT 2-PAGE A4 PRINT (FRONT & BACK) ================= */
+    @page {
+      size: A4 portrait;
+      margin: 6mm 8mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 8.2pt !important;
+        line-height: 1.25 !important;
+      }
+
+      .no-print,
+      .toolbar {
+        display: none !important;
+      }
+
+      .page-wrap {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .doc-header {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: none !important;
+        border-bottom: 2px solid #0f172a !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 2px 2px 6px !important;
+        margin-bottom: 6px !important;
+      }
+
+      .doc-title {
+        font-size: 13pt !important;
+        color: #0f172a !important;
+      }
+
+      .header-date-field label {
+        color: #0f172a !important;
+        font-size: 8.5pt !important;
+      }
+
+      .header-date-field input[type="text"] {
+        background: transparent !important;
+        color: #0f172a !important;
+        border: none !important;
+        border-bottom: 1px solid #475569 !important;
+        border-radius: 0 !important;
+        padding: 1px 4px !important;
+        width: 115px !important;
+        font-size: 8.5pt !important;
+      }
+
+      .section-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 4px !important;
+        margin-bottom: 6px !important;
+        break-inside: avoid !important;
+      }
+
+      .page-break-before {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+
+      .section-header {
+        padding: 4px 9px !important;
+        background: #f1f5f9 !important;
+      }
+
+      .section-num {
+        width: 18px !important;
+        height: 18px !important;
+        font-size: 8pt !important;
+      }
+
+      .section-title {
+        font-size: 9.2pt !important;
+      }
+
+      .coach-only-tag {
+        font-size: 7pt !important;
+        padding: 1px 6px !important;
+      }
+
+      .section-body {
+        padding: 5px 9px 7px !important;
+      }
+
+      .subsection-title {
+        font-size: 8pt !important;
+        margin: 5px 0 3px !important;
+        padding-bottom: 2px !important;
+      }
+
+      .grid {
+        gap: 5px !important;
+      }
+
+      .grid-2 { grid-template-columns: repeat(2, 1fr) !important; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr) !important; }
+      .grid-4 { grid-template-columns: repeat(4, 1fr) !important; }
+      .chip-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 3px !important; }
+      .chip-grid.inline-2 { grid-template-columns: repeat(2, 1fr) !important; }
+      .chip-grid.inline-3 { grid-template-columns: repeat(3, 1fr) !important; }
+
+      .field label,
+      .field-label {
+        font-size: 7.6pt !important;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      input[type="tel"] {
+        border: none !important;
+        border-bottom: 1px solid #94a3b8 !important;
+        border-radius: 0 !important;
+        padding: 1px 2px !important;
+        font-size: 8pt !important;
+        background: transparent !important;
+      }
+
+      textarea {
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 3px !important;
+        min-height: 36px !important;
+        padding: 2px 4px !important;
+        font-size: 7.6pt !important;
+      }
+
+      .chip-option {
+        padding: 2px 5px !important;
+        font-size: 7.3pt !important;
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+
+      .chip-option input {
+        width: 10px !important;
+        height: 10px !important;
+      }
+
+      .scale-btn {
+        height: 19px !important;
+        font-size: 7.5pt !important;
+      }
+
+      .parq-item {
+        padding: 3.5px 7px !important;
+      }
+
+      .parq-q {
+        font-size: 7.6pt !important;
+      }
+
+      .yn-opt {
+        min-width: 40px !important;
+        padding: 1px 4px !important;
+        font-size: 7.2pt !important;
+      }
+
+      .matrix-table th,
+      .matrix-table td {
+        padding: 3px 5px !important;
+        font-size: 7.6pt !important;
+      }
+
+      .matrix-table input[type="text"] {
+        border-bottom: 1px solid #94a3b8 !important;
+        padding: 1px 2px !important;
+        height: 17px !important;
+      }
+
+      .waiver-box {
+        padding: 4px 7px !important;
+        font-size: 7.5pt !important;
+        margin-bottom: 6px !important;
+      }
+
+      .sig-line-row {
+        margin-top: 16px !important;
+      }
+
+      .sig-slot {
+        font-size: 8pt !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP TOOLBAR ==================== -->
+  <header class="toolbar no-print">
+    <div class="toolbar-inner">
+      <div class="segmented" role="group" aria-label="Language">
+        <button type="button" id="btnLangAr" class="active">العربية</button>
+        <button type="button" id="btnLangEn">English</button>
+      </div>
+
+      <button type="button" class="btn" id="btnPrint">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span data-ar="طباعة (صفحتين A4)" data-en="Print (2 Pages A4)">طباعة (صفحتين A4)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN FORM ==================== -->
+  <main class="page-wrap">
+    <form id="ptForm" novalidate>
+
+      <!-- PAGE 1: HEADER + SECTION 1 + SECTION 2 + STRENGTH LOG -->
+      <section class="doc-header">
+        <h1 class="doc-title" data-ar="استمارة التقييم الشامل للعميل" data-en="Personal Training Client Assessment">استمارة التقييم الشامل للعميل</h1>
+        <div class="header-date-field">
+          <label for="assessment_date" data-ar="التاريخ:" data-en="Date:">التاريخ:</label>
+          <input type="text" id="assessment_date" name="assessment_date" placeholder="____ / ____ / ____" />
+        </div>
+      </section>
+
+      <!-- SECTION 1 -->
+      <section class="section-card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">1</span>
+            <h2 class="section-title" data-ar="البيانات الأساسية والأهداف" data-en="Personal Information & Fitness Goals">البيانات الأساسية والأهداف</h2>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="grid grid-3" style="margin-bottom: 6px;">
+            <div class="field col-span-2">
+              <label for="full_name"><span data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</span> <span class="req">*</span></label>
+              <input type="text" id="full_name" name="full_name" />
+            </div>
+            <div class="field">
+              <span class="field-label"><span data-ar="النوع" data-en="Gender">النوع</span> <span class="req">*</span></span>
+              <div class="chip-grid inline-2">
+                <label class="chip-option"><input type="radio" name="gender" value="male" /><span data-ar="ذكر" data-en="Male">ذكر</span></label>
+                <label class="chip-option"><input type="radio" name="gender" value="female" /><span data-ar="أنثى" data-en="Female">أنثى</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="age"><span data-ar="السن (سنة)" data-en="Age (Years)">السن (سنة)</span> <span class="req">*</span></label>
+              <input type="number" id="age" name="age" min="12" max="90" />
+            </div>
+            <div class="field">
+              <label for="phone"><span data-ar="رقم الموبايل / واتساب" data-en="Phone / WhatsApp">رقم الموبايل / واتساب</span> <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" />
+            </div>
+            <div class="field">
+              <label for="occupation" data-ar="طبيعة العمل / الدراسة" data-en="Occupation / Daily Work">طبيعة العمل / الدراسة</label>
+              <input type="text" id="occupation" name="occupation" />
+            </div>
+          </div>
+
+          <div class="subsection-title" data-ar="الأهداف وجدول التدريب" data-en="Goals & Training Schedule">الأهداف وجدول التدريب</div>
+          <div class="field">
+            <label for="goal_details" data-ar="الهدف الأساسي، الأيام والأوقات المناسبة للتمرين، وأي تحديات" data-en="Primary goal, preferred training days/times, and challenges">الهدف الأساسي، الأيام والأوقات المناسبة للتمرين، وأي تحديات</label>
+            <textarea id="goal_details" name="goal_details" style="min-height: 46px;"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="section-card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">2</span>
+            <h2 class="section-title" data-ar="فحص الأمان الطبي (PAR-Q) والتاريخ الصحي والإصابات" data-en="Medical Clearance (PAR-Q) & Injury History">فحص الأمان الطبي (PAR-Q) والتاريخ الصحي والإصابات</h2>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="parq-list">
+            <div class="parq-item">
+              <div class="parq-q"><span class="parq-idx">1.</span><span data-ar="هل أخبرك الطبيب من قبل بوجود مشكلة في القلب، أو أنك يجب ألا تمارس الرياضة إلا بإشراف طبي؟" data-en="Has a doctor ever said you have a heart condition or should only do medically supervised exercise?">هل أخبرك الطبيب من قبل بوجود مشكلة في القلب، أو أنك يجب ألا تمارس الرياضة إلا بإشراف طبي؟</span></div>
+              <div class="yn-toggle">
+                <label class="yn-opt yn-yes"><input type="radio" name="parq_1" value="Yes" /><span data-ar="نعم" data-en="Yes">نعم</span></label>
+                <label class="yn-opt yn-no"><input type="radio" name="parq_1" value="No" /><span data-ar="لا" data-en="No">لا</span></label>
+              </div>
+            </div>
+            <div class="parq-item">
+              <div class="parq-q"><span class="parq-idx">2.</span><span data-ar="هل تشعر بألم في الصدر أثناء ممارسة النشاط البدني أو المجهود؟" data-en="Do you feel pain in your chest during physical activity?">هل تشعر بألم في الصدر أثناء ممارسة النشاط البدني أو المجهود؟</span></div>
+              <div class="yn-toggle">
+                <label class="yn-opt yn-yes"><input type="radio" name="parq_2" value="Yes" /><span data-ar="نعم" data-en="Yes">نعم</span></label>
+                <label class="yn-opt yn-no"><input type="radio" name="parq_2" value="No" /><span data-ar="لا" data-en="No">لا</span></label>
+              </div>
+            </div>
+            <div class="parq-item">
+              <div class="parq-q"><span class="parq-idx">3.</span><span data-ar="هل شعرت بألم في الصدر خلال الشهر الماضي أثناء الراحة (بدون مجهود)؟" data-en="In the past month, have you had chest pain while at rest?">هل شعرت بألم في الصدر خلال الشهر الماضي أثناء الراحة (بدون مجهود)؟</span></div>
+              <div class="yn-toggle">
+                <label class="yn-opt yn-yes"><input type="radio" name="parq_3" value="Yes" /><span data-ar="نعم" data-en="Yes">نعم</span></label>
+                <label class="yn-opt yn-no"><input type="radio" name="parq_3" value="No" /><span data-ar="لا" data-en="No">لا</span></label>
+              </div>
+            </div>
+            <div class="parq-item">
+              <div class="parq-q"><span class="parq-idx">4.</span><span data-ar="هل تفقد توازنك بسبب الدوخة أو سبق لك الإغماء خلال آخر 12 شهر؟" data-en="Do you lose balance due to dizziness or have you lost consciousness in the past 12 months?">هل تفقد توازنك بسبب الدوخة أو سبق لك الإغماء خلال آخر 12 شهر؟</span></div>
+              <div class="yn-toggle">
+                <label class="yn-opt yn-yes"><input type="radio" name="parq_4" value="Yes" /><span data-ar="نعم" data-en="Yes">نعم</span></label>
+                <label class="yn-opt yn-no"><input type="radio" name="parq_4" value="No" /><span data-ar="لا" data-en="No">لا</span></label>
+              </div>
+            </div>
+            <div class="parq-item">
+              <div class="parq-q"><span class="parq-idx">5.</span><span data-ar="هل لديك مشكلة في العظام أو المفاصل أو العمود الفقري قد تسوء مع التمرين؟" data-en="Do you have a bone, joint, or spinal issue that could worsen with exercise?">هل لديك مشكلة في العظام أو المفاصل أو العمود الفقري قد تسوء مع التمرين؟</span></div>
+              <div class="yn-toggle">
+                <label class="yn-opt yn-yes"><input type="radio" name="parq_5" value="Yes" /><span data-ar="نعم" data-en="Yes">نعم</span></label>
+                <label class="yn-opt yn-no"><input type="radio" name="parq_5" value="No" /><span data-ar="لا" data-en="No">لا</span></label>
+              </div>
+            </div>
+            <div class="parq-item">
+              <div class="parq-q"><span class="parq-idx">6.</span><span data-ar="هل تتناول حالياً أدوية موصوفة لضغط الدم أو القلب أو أي حالة مزمنة؟" data-en="Are you currently taking prescribed medication for blood pressure, heart, or any chronic condition?">هل تتناول حالياً أدوية موصوفة لضغط الدم أو القلب أو أي حالة مزمنة؟</span></div>
+              <div class="yn-toggle">
+                <label class="yn-opt yn-yes"><input type="radio" name="parq_6" value="Yes" /><span data-ar="نعم" data-en="Yes">نعم</span></label>
+                <label class="yn-opt yn-no"><input type="radio" name="parq_6" value="No" /><span data-ar="لا" data-en="No">لا</span></label>
+              </div>
+            </div>
+            <div class="parq-item">
+              <div class="parq-q"><span class="parq-idx">7.</span><span data-ar="هل تعلم بأي سبب صحي آخر قد يمنعك من ممارسة التمارين البدنية بأمان؟" data-en="Do you know of any other health reason why you should not participate in physical activity?">هل تعلم بأي سبب صحي آخر قد يمنعك من ممارسة التمارين البدنية بأمان؟</span></div>
+              <div class="yn-toggle">
+                <label class="yn-opt yn-yes"><input type="radio" name="parq_7" value="Yes" /><span data-ar="نعم" data-en="Yes">نعم</span></label>
+                <label class="yn-opt yn-no"><input type="radio" name="parq_7" value="No" /><span data-ar="لا" data-en="No">لا</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="subsection-title" data-ar="الحالات الصحية، الإصابات، والأدوية" data-en="Medical Conditions, Injuries & Medications">الحالات الصحية، الإصابات، والأدوية</div>
+
+          <div class="field" style="margin-bottom: 6px;">
+            <div class="chip-grid">
+              <label class="chip-option"><input type="checkbox" name="conditions[]" value="Hypertension" /><span data-ar="ضغط دم" data-en="Blood Pressure">ضغط دم</span></label>
+              <label class="chip-option"><input type="checkbox" name="conditions[]" value="Diabetes" /><span data-ar="سكري / مقاومة أنسولين" data-en="Diabetes / IR">سكري / مقاومة أنسولين</span></label>
+              <label class="chip-option"><input type="checkbox" name="conditions[]" value="Asthma" /><span data-ar="ربو / حساسية صدر" data-en="Asthma">ربو / حساسية صدر</span></label>
+              <label class="chip-option"><input type="checkbox" name="conditions[]" value="Thyroid" /><span data-ar="غدة درقية" data-en="Thyroid">غدة درقية</span></label>
+              <label class="chip-option"><input type="checkbox" name="conditions[]" value="Back Pain" /><span data-ar="انزلاق / آلام ظهر" data-en="Disc / Back Pain">انزلاق / آلام ظهر</span></label>
+              <label class="chip-option"><input type="checkbox" name="conditions[]" value="Joint Issue" /><span data-ar="مشاكل ركبة أو كتف" data-en="Knee / Shoulder">مشاكل ركبة أو كتف</span></label>
+              <label class="chip-option"><input type="checkbox" name="conditions[]" value="PCOS" /><span data-ar="تكيس مبايض" data-en="PCOS">تكيس مبايض</span></label>
+              <label class="chip-option"><input type="checkbox" name="conditions[]" value="Pregnancy" /><span data-ar="حمل / بعد الولادة" data-en="Pregnancy">حمل / بعد الولادة</span></label>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="injuries" data-ar="إصابات حالية أو سابقة أو عمليات جراحية" data-en="Current / Past Injuries or Surgeries">إصابات حالية أو سابقة أو عمليات جراحية</label>
+              <textarea id="injuries" name="injuries" style="min-height: 44px;"></textarea>
+            </div>
+            <div class="field">
+              <label for="medications" data-ar="الأدوية والمكملات الغذائية الحالية" data-en="Current Medications & Supplements">الأدوية والمكملات الغذائية الحالية</label>
+              <textarea id="medications" name="medications" style="min-height: 44px;"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STRENGTH LOG TABLE (BOTTOM OF PAGE 1) -->
+      <section class="section-card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">★</span>
+            <h2 class="section-title" data-ar="جدول تسجيل الأوزان الأساسية (أول يوم)" data-en="Day 1 Baseline Strength Log">جدول تسجيل الأوزان الأساسية (أول يوم)</h2>
+          </div>
+          <span class="coach-only-tag" data-ar="للكوتش فقط" data-en="Coach Use Only">للكوتش فقط</span>
+        </div>
+
+        <div class="section-body">
+          <div class="matrix-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th data-ar="التمرين" data-en="Exercise">التمرين</th>
+                  <th class="center" data-ar="الوزن (كجم)" data-en="Weight (kg)" style="width: 110px;">الوزن (كجم)</th>
+                  <th class="center" data-ar="العدات" data-en="Reps" style="width: 90px;">العدات</th>
+                  <th data-ar="ملاحظات (ألم / أداء / RPE)" data-en="Notes (Pain / Form / RPE)">ملاحظات (ألم / أداء / RPE)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ex-name">LEG PRESS</td>
+                  <td><input type="text" name="ex_legpress_w" /></td>
+                  <td><input type="text" name="ex_legpress_r" /></td>
+                  <td><input type="text" name="ex_legpress_n" /></td>
+                </tr>
+                <tr>
+                  <td class="ex-name">BENCH PRESS</td>
+                  <td><input type="text" name="ex_bench_w" /></td>
+                  <td><input type="text" name="ex_bench_r" /></td>
+                  <td><input type="text" name="ex_bench_n" /></td>
+                </tr>
+                <tr>
+                  <td class="ex-name">DEADLIFT</td>
+                  <td><input type="text" name="ex_deadlift_w" /></td>
+                  <td><input type="text" name="ex_deadlift_r" /></td>
+                  <td><input type="text" name="ex_deadlift_n" /></td>
+                </tr>
+                <tr>
+                  <td class="ex-name">LAT PULL DOWN</td>
+                  <td><input type="text" name="ex_lat_w" /></td>
+                  <td><input type="text" name="ex_lat_r" /></td>
+                  <td><input type="text" name="ex_lat_n" /></td>
+                </tr>
+                <tr>
+                  <td class="ex-name">LEG CURL</td>
+                  <td><input type="text" name="ex_legcurl_w" /></td>
+                  <td><input type="text" name="ex_legcurl_r" /></td>
+                  <td><input type="text" name="ex_legcurl_n" /></td>
+                </tr>
+                <tr>
+                  <td class="ex-name">LATERAL RAISES</td>
+                  <td><input type="text" name="ex_lateral_w" /></td>
+                  <td><input type="text" name="ex_lateral_r" /></td>
+                  <td><input type="text" name="ex_lateral_n" /></td>
+                </tr>
+                <tr>
+                  <td class="ex-name">CRUNCH</td>
+                  <td><input type="text" name="ex_crunch_w" /></td>
+                  <td><input type="text" name="ex_crunch_r" /></td>
+                  <td><input type="text" name="ex_crunch_n" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: SECTION 3 + SECTION 4 + SECTION 5 -->
+      <section class="section-card page-break-before">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">3</span>
+            <h2 class="section-title" data-ar="تاريخ التمرين، التغذية، ونمط الحياة" data-en="Training History, Nutrition & Lifestyle">تاريخ التمرين، التغذية، ونمط الحياة</h2>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="subsection-title" data-ar="خلفية التمرين" data-en="Training Background">خلفية التمرين</div>
+          <div class="chip-grid" style="margin-bottom: 6px;">
+            <label class="chip-option"><input type="radio" name="experience_level" value="Beginner" /><span data-ar="مبتدئ (&lt; 3 شهور)" data-en="Beginner (&lt; 3m)">مبتدئ (&lt; 3 شهور)</span></label>
+            <label class="chip-option"><input type="radio" name="experience_level" value="Returning" /><span data-ar="راجع بعد انقطاع" data-en="Returning">راجع بعد انقطاع</span></label>
+            <label class="chip-option"><input type="radio" name="experience_level" value="Intermediate" /><span data-ar="متوسط (6ش – سنتين)" data-en="Intermediate">متوسط (6ش – سنتين)</span></label>
+            <label class="chip-option"><input type="radio" name="experience_level" value="Advanced" /><span data-ar="متقدم (+ سنتين)" data-en="Advanced (2y+)">متقدم (+ سنتين)</span></label>
+          </div>
+
+          <div class="subsection-title" data-ar="نمط الحياة والروتين اليومي" data-en="Lifestyle & Daily Routine">نمط الحياة والروتين اليومي</div>
+
+          <div class="grid grid-3" style="margin-bottom: 6px;">
+            <div class="field">
+              <label for="activity_level" data-ar="النشاط اليومي (خارج الجيم / الخطوات)" data-en="Daily Activity (Steps / NEAT)">النشاط اليومي (خارج الجيم / الخطوات)</label>
+              <input type="text" id="activity_level" name="activity_level" />
+            </div>
+            <div class="field">
+              <span class="field-label" data-ar="التدخين / الفيب" data-en="Smoking / Vaping">التدخين / الفيب</span>
+              <div class="chip-grid inline-3">
+                <label class="chip-option"><input type="radio" name="smoking" value="No" /><span data-ar="لا" data-en="No">لا</span></label>
+                <label class="chip-option"><input type="radio" name="smoking" value="Occasional" /><span data-ar="أحياناً" data-en="Some">أحياناً</span></label>
+                <label class="chip-option"><input type="radio" name="smoking" value="Daily" /><span data-ar="يومياً" data-en="Daily">يومياً</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label" data-ar="جودة النوم" data-en="Sleep Quality">جودة النوم</span>
+              <div class="chip-grid inline-3">
+                <label class="chip-option"><input type="radio" name="sleep_quality" value="Poor" /><span data-ar="ضعيفة" data-en="Poor">ضعيفة</span></label>
+                <label class="chip-option"><input type="radio" name="sleep_quality" value="Fair" /><span data-ar="متوسطة" data-en="Fair">متوسطة</span></label>
+                <label class="chip-option"><input type="radio" name="sleep_quality" value="Good" /><span data-ar="جيدة" data-en="Good">جيدة</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-bottom: 6px;">
+            <div class="field">
+              <label for="sleep_hours" data-ar="متوسط ساعات النوم يومياً" data-en="Average Sleep / Night">متوسط ساعات النوم يومياً</label>
+              <div class="input-unit"><input type="number" id="sleep_hours" name="sleep_hours" step="0.5" /><span class="unit-tag" data-ar="ساعة" data-en="hrs">ساعة</span></div>
+            </div>
+            <div class="field">
+              <span class="field-label" data-ar="مستوى التوتر اليومي (1–5)" data-en="Daily Stress (1–5)">مستوى التوتر اليومي (1–5)</span>
+              <div class="scale-row">
+                <label class="scale-btn"><input type="radio" name="stress_level" value="1" />1</label>
+                <label class="scale-btn"><input type="radio" name="stress_level" value="2" />2</label>
+                <label class="scale-btn"><input type="radio" name="stress_level" value="3" />3</label>
+                <label class="scale-btn"><input type="radio" name="stress_level" value="4" />4</label>
+                <label class="scale-btn"><input type="radio" name="stress_level" value="5" />5</label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="daily_routine" data-ar="ملخص روتين يومك" data-en="Daily Routine Summary">ملخص روتين يومك</label>
+              <input type="text" id="daily_routine" name="daily_routine" />
+            </div>
+          </div>
+
+          <div class="subsection-title" data-ar="التغذية والعادات الغذائية" data-en="Nutrition & Eating Habits">التغذية والعادات الغذائية</div>
+
+          <div class="grid grid-3" style="margin-bottom: 6px;">
+            <div class="field">
+              <label for="meals_per_day" data-ar="عدد الوجبات يومياً" data-en="Meals Per Day">عدد الوجبات يومياً</label>
+              <input type="text" id="meals_per_day" name="meals_per_day" />
+            </div>
+            <div class="field">
+              <label for="water_intake" data-ar="شرب المياه يومياً" data-en="Daily Water Intake">شرب المياه يومياً</label>
+              <div class="input-unit"><input type="number" id="water_intake" name="water_intake" step="0.5" /><span class="unit-tag" data-ar="لتر" data-en="L">لتر</span></div>
+            </div>
+            <div class="field">
+              <label for="caffeine" data-ar="القهوة / الكافيين يومياً" data-en="Daily Caffeine">القهوة / الكافيين يومياً</label>
+              <input type="text" id="caffeine" name="caffeine" />
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom: 6px;">
+            <div class="field">
+              <label for="food_allergies" data-ar="حساسية من الأكل أو أكل غير مفضل" data-en="Food allergies or disliked foods">حساسية من الأكل أو أكل غير مفضل</label>
+              <textarea id="food_allergies" name="food_allergies"></textarea>
+            </div>
+            <div class="field">
+              <label for="frequent_foods" data-ar="أكتر أصناف متكررة في وجباتك اليومية" data-en="Most frequent daily foods">أكتر أصناف متكررة في وجباتك اليومية</label>
+              <textarea id="frequent_foods" name="frequent_foods"></textarea>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="eating_habits" data-ar="تحديات الأكل أو أي نظام غذائي حالي" data-en="Eating challenges or current diet">تحديات الأكل أو أي نظام غذائي حالي</label>
+            <textarea id="eating_habits" name="eating_habits"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section class="section-card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">4</span>
+            <h2 class="section-title" data-ar="تقييم الكوتش في الجيم (القوام، الحركة، واللياقة)" data-en="Coach Gym Assessment (Posture, Movement & Fitness)">تقييم الكوتش في الجيم (القوام، الحركة، واللياقة)</h2>
+          </div>
+          <span class="coach-only-tag" data-ar="للكوتش فقط" data-en="Coach Use Only">للكوتش فقط</span>
+        </div>
+
+        <div class="section-body">
+          <div class="grid grid-4" style="margin-bottom: 6px;">
+            <div class="field">
+              <label for="resting_hr" data-ar="نبض الراحة" data-en="Resting HR">نبض الراحة</label>
+              <div class="input-unit"><input type="number" id="resting_hr" name="resting_hr" /><span class="unit-tag">bpm</span></div>
+            </div>
+            <div class="field">
+              <label for="blood_pressure" data-ar="ضغط الدم" data-en="Blood Pressure">ضغط الدم</label>
+              <div class="input-unit"><input type="text" id="blood_pressure" name="blood_pressure" /><span class="unit-tag">mmHg</span></div>
+            </div>
+            <div class="field">
+              <label for="test_pushups" data-ar="اختبار الضغط (عدد)" data-en="Push-Ups (Reps)">اختبار الضغط (عدد)</label>
+              <input type="number" id="test_pushups" name="test_pushups" />
+            </div>
+            <div class="field">
+              <label for="test_plank" data-ar="اختبار البلانك (ثانية)" data-en="Plank (Sec)">اختبار البلانك (ثانية)</label>
+              <div class="input-unit"><input type="number" id="test_plank" name="test_plank" /><span class="unit-tag" data-ar="ث" data-en="s">ث</span></div>
+            </div>
+          </div>
+
+          <div class="subsection-title" data-ar="تقييم القوام الثابت (Static Posture)" data-en="Static Posture">تقييم القوام الثابت (Static Posture)</div>
+          <div class="chip-grid inline-3" style="margin-bottom: 6px;">
+            <label class="chip-option"><input type="checkbox" name="posture[]" value="Neutral" /><span data-ar="قوام متوازن / طبيعي" data-en="Neutral / Balanced">قوام متوازن / طبيعي</span></label>
+            <label class="chip-option"><input type="checkbox" name="posture[]" value="Forward Head" /><span data-ar="تقدم الرأس للأمام" data-en="Forward Head">تقدم الرأس للأمام</span></label>
+            <label class="chip-option"><input type="checkbox" name="posture[]" value="Rounded Shoulders" /><span data-ar="تحدّب الأكتاف" data-en="Rounded Shoulders">تحدّب الأكتاف</span></label>
+            <label class="chip-option"><input type="checkbox" name="posture[]" value="APT" /><span data-ar="ميل الحوض للأمام (Lordosis)" data-en="Anterior Pelvic Tilt">ميل الحوض للأمام (Lordosis)</span></label>
+            <label class="chip-option"><input type="checkbox" name="posture[]" value="Knee Valgus" /><span data-ar="ميل الركبتين للداخل (Valgus)" data-en="Knee Valgus">ميل الركبتين للداخل (Valgus)</span></label>
+            <label class="chip-option"><input type="checkbox" name="posture[]" value="Flat Feet" /><span data-ar="تسطح القدم / انحراف الكاحل" data-en="Flat Feet / Pronation">تسطح القدم / انحراف الكاحل</span></label>
+          </div>
+
+          <div class="subsection-title" data-ar="فحص أنماط الحركة (Movement Screen)" data-en="Movement Screen">فحص أنماط الحركة (Movement Screen)</div>
+          <div class="matrix-wrap" style="margin-bottom: 6px;">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th data-ar="الحركة / الاختبار" data-en="Movement">الحركة / الاختبار</th>
+                  <th class="center" data-ar="سليم" data-en="Pass">سليم</th>
+                  <th class="center" data-ar="يحتاج تعديل" data-en="Comp.">يحتاج تعديل</th>
+                  <th class="center" data-ar="ألم" data-en="Pain">ألم</th>
+                  <th data-ar="ملاحظة" data-en="Note">ملاحظة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-ar="السكوات (Squat)" data-en="Squat">السكوات (Squat)</td>
+                  <td class="center"><input type="radio" name="mv_squat" value="Pass" /></td>
+                  <td class="center"><input type="radio" name="mv_squat" value="Comp" /></td>
+                  <td class="center"><input type="radio" name="mv_squat" value="Pain" /></td>
+                  <td><input type="text" name="mv_squat_note" /></td>
+                </tr>
+                <tr>
+                  <td data-ar="ثني الحوض (Hip Hinge)" data-en="Hip Hinge">ثني الحوض (Hip Hinge)</td>
+                  <td class="center"><input type="radio" name="mv_hinge" value="Pass" /></td>
+                  <td class="center"><input type="radio" name="mv_hinge" value="Comp" /></td>
+                  <td class="center"><input type="radio" name="mv_hinge" value="Pain" /></td>
+                  <td><input type="text" name="mv_hinge_note" /></td>
+                </tr>
+                <tr>
+                  <td data-ar="مرونة الكتف (Shoulder)" data-en="Shoulder Mobility">مرونة الكتف (Shoulder)</td>
+                  <td class="center"><input type="radio" name="mv_shoulder" value="Pass" /></td>
+                  <td class="center"><input type="radio" name="mv_shoulder" value="Comp" /></td>
+                  <td class="center"><input type="radio" name="mv_shoulder" value="Pain" /></td>
+                  <td><input type="text" name="mv_shoulder_note" /></td>
+                </tr>
+                <tr>
+                  <td data-ar="الثبات والتوازن (Core / Balance)" data-en="Core / Balance">الثبات والتوازن (Core / Balance)</td>
+                  <td class="center"><input type="radio" name="mv_core" value="Pass" /></td>
+                  <td class="center"><input type="radio" name="mv_core" value="Comp" /></td>
+                  <td class="center"><input type="radio" name="mv_core" value="Pain" /></td>
+                  <td><input type="text" name="mv_core_note" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="field">
+            <label for="coach_notes" data-ar="ملاحظات الكوتش وخطة البداية المقترحة" data-en="Coach Notes & Initial Plan">ملاحظات الكوتش وخطة البداية المقترحة</label>
+            <textarea id="coach_notes" name="coach_notes"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section class="section-card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">5</span>
+            <h2 class="section-title" data-ar="الإقرار والموافقة" data-en="Informed Consent">الإقرار والموافقة</h2>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="field" style="margin-bottom: 6px;">
+            <label for="additional_notes" data-ar="ملاحظات إضافية (اختياري)" data-en="Additional Notes (Optional)">ملاحظات إضافية (اختياري)</label>
+            <textarea id="additional_notes" name="additional_notes" style="min-height: 34px;"></textarea>
+          </div>
+
+          <div class="waiver-box" data-ar="أقر بأن جميع المعلومات الصحية والطبية المذكورة أعلاه صحيحة وكاملة على حد علمي، وأتفهم أن التدريب البدني ينطوي على مجهود جسدي، وأتحمل مسؤولية إبلاغ المدرب فوراً بأي ألم أو أعراض غير طبيعية أثناء التمرين، كما أوافق على استشارة الطبيب عند وجود أي حالة طبية." data-en="I confirm that all health, medical, and lifestyle information provided above is accurate and complete to the best of my knowledge. I understand that physical exercise involves physical exertion, agree to inform my trainer immediately of any unusual pain or symptoms, and accept responsibility for obtaining medical clearance if indicated.">
+            أقر بأن جميع المعلومات الصحية والطبية المذكورة أعلاه صحيحة وكاملة على حد علمي، وأتفهم أن التدريب البدني ينطوي على مجهود جسدي، وأتحمل مسؤولية إبلاغ المدرب فوراً بأي ألم أو أعراض غير طبيعية أثناء التمرين، كما أوافق على استشارة الطبيب عند وجود أي حالة طبية.
+          </div>
+
+          <div class="sig-line-row">
+            <div class="sig-slot" data-ar="توقيع العميل" data-en="Client Signature">توقيع العميل</div>
+            <div class="sig-slot" data-ar="التاريخ" data-en="Date">التاريخ</div>
+          </div>
+        </div>
+      </section>
+
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      const btnAr = document.getElementById("btnLangAr");
+      const btnEn = document.getElementById("btnLangEn");
+      const btnPrint = document.getElementById("btnPrint");
+
+      function setLanguage(lang) {
+        const html = document.documentElement;
+        html.lang = lang;
+        html.dir = lang === "ar" ? "rtl" : "ltr";
+        btnAr.classList.toggle("active", lang === "ar");
+        btnEn.classList.toggle("active", lang === "en");
+
+        document.querySelectorAll("[data-ar][data-en]").forEach((el) => {
+          el.textContent = lang === "ar" ? el.getAttribute("data-ar") : el.getAttribute("data-en");
+        });
+      }
+
+      btnAr.addEventListener("click", () => setLanguage("ar"));
+      btnEn.addEventListener("click", () => setLanguage("en"));
+      btnPrint.addEventListener("click", () => window.print());
+    })();
+  </script>
+</body>
+</html>
